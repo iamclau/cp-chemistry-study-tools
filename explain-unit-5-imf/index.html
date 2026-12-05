@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explain this – Intermolecular Forces</title>
+<style>
+:root{--blue:#1f4e9e;--red:#c00000;--ink:#111;--mute:#555;--line:#e3e3e3}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fafafa}
+main{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+.top{font-size:13px;color:var(--mute);margin-bottom:6px}
+h1{font-size:28px;margin:0 0 6px}.q{font-size:17px;margin:0 0 18px;color:#333}
+.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.step h2{font-size:15px;margin:0 0 10px;color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
+.fig{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center;margin:4px 0 10px}
+.fig img{max-width:100%;height:230px;width:auto}
+.fig img.pw{height:auto;width:100%;max-width:620px}
+@media(max-width:600px){.fig img{height:170px}}
+.step p{margin:6px 0;font-size:17px;line-height:1.45}
+.math{font-weight:bold}.red{color:var(--red);font-weight:bold}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{border-radius:999px;padding:5px 12px;font-size:15px;font-weight:bold;border:2px solid}
+.yes{border-color:#1a7f37;color:#1a7f37;background:#eef8f0}.no{border-color:#bbb;color:#888;background:#f4f4f4;text-decoration:line-through}
+.try{border:2px solid var(--blue)}.try h2{color:var(--blue)}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.opts label{border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px;cursor:pointer;background:#fff}
+.opts label.on{border-color:var(--blue);background:#eef3fb}
+.opts label.ok{border-color:#1a7f37;background:#eef8f0}.opts label.bad{border-color:var(--red);background:#fdeeee}
+button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:16px;font-weight:bold;cursor:pointer}
+.res{display:none;margin-top:12px}.res.show{display:block}
+.verdict{font-size:18px;font-weight:bold;margin:6px 0}
+.ask{margin-top:22px;font-size:15px;color:var(--mute)}.ask a{color:var(--blue);font-weight:bold}
+nav{margin-top:26px;display:flex;gap:8px;flex-wrap:wrap}nav a{font-size:14px;color:var(--blue);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff}
+nav a.cur{background:var(--blue);color:#fff}
+</style></head><body><main id="app"></main>
+<script>
+const P={
+hcl:{n:1,title:"HCl and HCl",q:"Draw the Lewis structure of each molecule. Draw every force between them with a dashed line and name it.",
+ steps:[
+  {h:"1 · Lewis structure and bond type",img:["hcl_delta.svg"],p:["H and Cl share one pair. Cl keeps 3 lone pairs.",
+   "<span class=math>ΔEN = 3.0 − 2.1 = 0.9</span> → polar bond. Cl pulls the shared electrons: <span class=red>Cl is δ−, H is δ+</span>."]},
+  {h:"2 · Is the molecule polar?",img:[],p:["Only one bond, so nothing can cancel it. <b>HCl is polar</b>: it has a δ+ end and a δ− end."]},
+  {h:"3 · Forces between two HCl",img:["hcl_pair.svg"],wide:1,p:["The δ+ H of one molecule is attracted to the δ− Cl of the next: <b>dipole–dipole</b>.",
+   "No hydrogen bond: the H is on Cl, not on N, O or F."],forces:[1,1,0]}],
+ tr:{q:"Two H₂S molecules (S in the middle, bonded to 2 H, 2 lone pairs on S). Which forces act between them?",img:"",ans:[1,1,0],
+  why:"S–H: 2.5 − 2.1 = 0.4 → polar bond. H₂S is bent with lone pairs on S, so it is polar: <b>dipole–dipole</b> (+ London). H is on S, not N, O or F: no hydrogen bond.",
+  aimg:["h2s_3d.svg","h2s_pair.svg"]}},
+nh3:{n:2,title:"NH₃ and NH₃",q:"Draw the Lewis structure of each molecule. Draw every force between them with a dashed line and name it.",
+ steps:[
+  {h:"1 · Lewis structure and bond type",img:["nh3_lewis.svg"],p:["N in the middle, 3 single bonds to H, <b>1 lone pair on N</b>.",
+   "<span class=math>ΔEN = 3.0 − 2.1 = 0.9</span> → polar bonds. <span class=red>N is δ−, each H is δ+</span>."]},
+  {h:"2 · Is the molecule polar?",img:["nh3_3d.svg"],p:["The lone pair pushes the H's down into a trigonal pyramid. The bond pulls all point up toward N and add together (blue arrow): <b>NH₃ is polar</b>."]},
+  {h:"3 · Forces between two NH₃",img:["nh3_pair.svg"],wide:1,p:["The δ+ H on N of one molecule is attracted to the lone pair on N of the next: <b>hydrogen bond</b> (H on N, O or F).",
+   "Strongest force: hydrogen bond."],forces:[1,1,1]}],
+ tr:{q:"Two H₂O molecules (O in the middle, bonded to 2 H, 2 lone pairs on O). Which forces act between them?",img:"",ans:[1,1,1],
+  why:"O–H: 3.5 − 2.1 = 1.4 → polar bonds. Water is bent with lone pairs on O, so it is polar. H is bonded to O, so the δ+ H of one water is pulled to a lone pair on O of the next: <b>hydrogen bond</b> (strongest), plus dipole–dipole and London.",
+  aimg:["h2o_3d.svg","h2o_pair.svg"]}},
+ch4:{n:3,title:"CH₄ and CH₄",q:"Draw the Lewis structure of each molecule. Draw every force between them with a dashed line and name it.",
+ steps:[
+  {h:"1 · Lewis structure and bond type",img:["ch4_lewis.svg"],p:["C in the middle, 4 single bonds to H, <b>no lone pairs</b>.",
+   "<span class=math>ΔEN = 2.5 − 2.1 = 0.4</span> → each C–H bond counts as polar in our class."]},
+  {h:"2 · Is the molecule polar?",img:["ch4_3d.svg"],p:["4 identical bonds point to the corners of a tetrahedron with no lone pairs. The 4 pulls cancel (no net arrow): <b>CH₄ is nonpolar</b>."]},
+  {h:"3 · Forces between two CH₄",img:["ch4_pair.svg"],wide:1,p:["No δ+ or δ− ends, so no dipole–dipole. H is on C, so no hydrogen bond.",
+   "Only <b>London dispersion</b>: electrons shift for an instant and attract the next molecule."],forces:[1,0,0]}],
+ tr:{q:"Two CCl₄ molecules (C in the middle, 4 single bonds to Cl, 3 lone pairs on each Cl). Which forces act between them?",img:"",ans:[1,0,0],
+  why:"C–Cl: 3.0 − 2.5 = 0.5 → polar bonds, but CCl₄ is a symmetric tetrahedron with no lone pairs on C, so the pulls cancel: nonpolar. <b>London dispersion only</b>.",
+  aimg:["ccl4_3d.svg","ccl4_pair.svg"]}},
+aa:{n:4,title:"Glycine and alanine",q:"Name the intermolecular force shown by each dashed line, A and B.",
+ steps:[
+  {h:"1 · Zoom in on the dashed line",img:["aa_pair.svg"],wide:1,p:["Each dashed line joins an <b>H on N</b> of one amino acid to the <b>O of a C=O</b> on the other."]},
+  {h:"2 · Why the ends attract",img:[],p:["N–H: <span class=math>3.0 − 2.1 = 0.9</span> → <span class=red>H is δ+</span>. C=O: <span class=math>3.5 − 2.5 = 1.0</span> → <span class=red>O is δ−</span> and has lone pairs."]},
+  {h:"3 · Name the force",img:[],p:["An H bonded to N, attracted to a lone pair on O: <b>A and B are both hydrogen bonds</b>.",
+   "(Dipole–dipole and London are also present between the molecules.)"],forces:[1,1,1]}],
+ tr:{q:"Methanol (CH₃OH) and water. Name the force shown by the dashed line.",img:"meoh_q.svg",ans:[0,0,1],one:1,
+  why:"The line joins the H on O of methanol to a lone pair on the O of water. H bonded to O + lone pair on O = <b>hydrogen bond</b>.",
+  aimg:["meoh_pair.svg"]}}};
+const F=["London dispersion","Dipole–dipole","Hydrogen bond"];
+const ORDER=["hcl","nh3","ch4","aa"];
+function img(f,w){return `<div class="fig${w?' wide':''}">${f.map(x=>`<img src="figs/${x}" alt=""${/pair|_q/.test(x)?' class="pw"':''}>`).join('')}</div>`}
+function chips(a){return `<div class="chips">${a.map((v,i)=>`<span class="chip ${v?'yes':'no'}">${F[i]}</span>`).join('')}</div>`}
+function ask(k){const d=P[k];
+ const t=`I'm a CP Chemistry student (Unit 5: intermolecular forces). I just went through my teacher's worked answer for this problem: ${d.title}: ${d.q.replace(/<[^>]+>/g,'')} I still have a question. Answer in plain text, under 80 words, no images or tables, using these class rules: ΔEN 0.0–0.3 nonpolar, 0.4–1.7 polar, 1.8+ ionic; C–H (0.4) counts as polar; a symmetric molecule with no lone pairs on the central atom is nonpolar; hydrogen bonding only when H is bonded to N, O or F; every molecule has London dispersion. My question: `;
+ return 'https://chatgpt.com/?q='+encodeURIComponent(t)}
+function show(){
+ let k=location.hash.slice(1);if(!P[k])k='hcl';const d=P[k];
+ let h=`<div class="top">CP Chemistry · Unit 5 · Practice ${d.n} of 4</div><h1>${d.n}. ${d.title}</h1><p class="q">${d.q}</p>`;
+ d.steps.forEach(s=>{h+=`<section class="step"><h2>${s.h}</h2>${s.img.length?img(s.img,s.wide):''}${s.p.map(x=>`<p>${x}</p>`).join('')}${s.forces?chips(s.forces):''}</section>`});
+ const t=d.tr;
+ h+=`<section class="step try"><h2>Try one</h2><p>${t.q}</p>${t.img?img([t.img],1):''}<p style="font-size:14px;color:#555">${t.one?'Pick one.':'Pick every force that acts.'}</p>
+ <div class="opts" id="opts">${F.map((f,i)=>`<label data-i="${i}"><input type="${t.one?'radio':'checkbox'}" name="f" hidden> ${f}</label>`).join('')}</div>
+ <button id="chk">Check</button><div class="res" id="res"></div></section>`;
+ h+=`<p class="ask">Still stuck? <a href="${ask(k)}" target="_blank" rel="noopener">Ask ChatGPT a question about this problem</a> — add your question at the end of the message.</p>`;
+ h+=`<nav>${ORDER.map(x=>`<a href="#${x}" class="${x==k?'cur':''}">${P[x].n}. ${P[x].title}</a>`).join('')}</nav>`;
+ document.getElementById('app').innerHTML=h;window.scrollTo(0,0);
+ const L=[...document.querySelectorAll('#opts label')];
+ L.forEach(l=>l.onclick=e=>{e.preventDefault();if(t.one)L.forEach(x=>x.classList.remove('on'));l.classList.toggle('on');document.getElementById('res').classList.remove('show');L.forEach(x=>x.classList.remove('ok','bad'))});
+ document.getElementById('chk').onclick=()=>{
+  const pick=L.map(l=>l.classList.contains('on')?1:0);if(!pick.some(x=>x))return;
+  const right=pick.every((v,i)=>v==t.ans[i]);
+  L.forEach((l,i)=>{if(pick[i]||t.ans[i])l.classList.add(t.ans[i]?'ok':'bad')});
+  const r=document.getElementById('res');
+  r.innerHTML=`<div class="verdict" style="color:${right?'#1a7f37':'#c00000'}">${right?'Correct.':'Not quite. Answer: '+F.filter((f,i)=>t.ans[i]).join(' + ')+'.'}</div>${img(t.aimg,1)}<p>${t.why}</p>`;
+  r.classList.add('show')};
+}
+window.onhashchange=show;show();
+</script></body></html>

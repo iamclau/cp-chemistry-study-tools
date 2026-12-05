@@ -10,6 +10,7 @@ Online test-prep tools for my high school CP Chemistry class. Students choose th
 |---|---|---|---|---|
 | Semester 1 Final | Units 1–6, grouped by unit | 44 | 220 | [Open](https://iamclau.github.io/cp-chemistry-study-tools/semester-1-final/) |
 | Final Review Game | Quiz-show board for class review (teams on whiteboards) | 6 categories | 265 clues | [Open](https://iamclau.github.io/cp-chemistry-study-tools/final-review-game/) |
+| Explain This: Unit 5 IMF practice | Worked answers with Lewis, 3-D and force drawings + a try-one check, linked from the Unit 5 Slides 3 practice slides | 4 problems | 4 try-ones | [Open](https://iamclau.github.io/cp-chemistry-study-tools/explain-unit-5-imf/) |
 
 The Semester 1 Final tool is grouped by unit, one color per unit:
 
