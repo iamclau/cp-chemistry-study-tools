@@ -1,0 +1,15 @@
+# Keep student information out of this repo
+*.csv
+*.xlsx
+*.xls
+*.pdf
+*.docx
+*.doc
+*.heic
+*.HEIC
+*.zip
+**/Student Work/**
+**/student-work/**
+**/grades/**
+**/scans/**
+.DS_Store

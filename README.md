@@ -1,0 +1,69 @@
+# CP Chemistry Study Tools
+
+Online test-prep tools for my high school CP Chemistry class. Students choose the topic they know least, review that topic's lecture slides, then answer multiple-choice and click-and-type labeling questions with instant feedback.
+
+**Live site:** https://iamclau.github.io/cp-chemistry-study-tools/
+
+## Units
+
+| Tool | Covers | Topics | Questions | Link |
+|---|---|---|---|---|
+| Semester 1 Final | Units 1–6, grouped by unit | 44 | 266 | [Open](https://iamclau.github.io/cp-chemistry-study-tools/semester-1-final/) |
+
+The Semester 1 Final tool is grouped by unit, one color per unit:
+
+| Unit | Topic | Topics |
+|---|---|---|
+| Unit 1 | Intro, Math & Measurement | 10 |
+| Unit 2 | Energy & Matter | 8 |
+| Unit 3 | Atoms & Elements | 6 |
+| Unit 4 | Electronic Structure & Periodic Trends | 11 |
+| Unit 5 | Bonding | 6 |
+| Unit 6 | Naming & Formulas | 3 |
+
+## Why I built it
+
+Students study best when they start with what they don't know. The tool sends them straight to the slides and questions for the topic they pick. Questions come from the unit study guides, the slides and the final exam material, reworded so they are not identical to the test.
+
+## Features
+
+- Topic picker with each student's best score saved in their browser
+- Slide review for each topic, with a "Show slide" link on every question
+- Multiple-choice questions with one-line explanations, including figure questions (ruler, graduated cylinder, orbital diagrams)
+- Click-and-type labeling questions (metric prefixes, changes of state, heating curve, the atom, periodic table regions and blocks, the visible spectrum, Bohr energy levels, VSEPR shapes) that accept misspellings
+- Results page with "Retry missed"
+- Direct links to a topic (for example `semester-1-final/#vsepr`) to post in Schoology
+- Works on phones and Chromebooks; no login, no data collected
+
+## How it works
+
+| File | What it holds |
+|---|---|
+| `index.html` | The engine: topic grid, slide viewer, questions, grading, results |
+| `data.js`, `data2.js` | The topics and questions |
+| `slides/` | Lecture slide images |
+| `figs/`, `diagrams/` | Figures and diagrams drawn for the questions |
+
+Typed answers are graded by matching to the closest accepted answer, so small spelling mistakes are allowed but similar terms are never confused.
+
+## Run it
+
+Open `semester-1-final/index.html` in any browser, or use the live site.
+
+## Privacy
+
+This repository contains course materials only — no student names, IDs, grades or work. The tools store nothing except a student's own best scores in their own browser. `.gitignore` blocks common student-data files (scans, spreadsheets, documents) as an extra safeguard.
+
+## How I built it
+
+I designed the tools, chose the topics, and checked the chemistry and the questions. Claude (Anthropic's AI) wrote most of the code and drafted questions from my study guides and slides for me to review.
+
+## Related
+
+- [CP Biology Study Tools](https://github.com/iamclau/cp-biology-study-tools)
+- [Electron Configuration Explorer](https://github.com/iamclau/electron-config-explorer)
+- [VSEPR Shape Explorer](https://github.com/iamclau/vsepr-visualization-tool)
+
+## License
+
+MIT — see [LICENSE](LICENSE).

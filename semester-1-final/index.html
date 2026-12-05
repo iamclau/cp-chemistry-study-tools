@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semester 1 Final Study Tool – CP Chemistry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6f8; --accent:#334155; --accent-d:#1e293b; --accent-l:#e2e8f0; --card:#fff; --ink:#1d2b24; --muted:#5d6e65; --line:#dbe5df;
+  --green:#2f7d4f; --green-d:#225f3b; --green-l:#e3f2e8;
+  --blue:#1f5f9e; --blue-l:#e5eff9;
+  --red:#b83b32; --red-l:#fbe8e6;
+  --gold:#c98a12;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Segoe UI',system-ui,-apple-system,sans-serif;font-size:16.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 18px 60px}
+header.top{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.badge{background:var(--accent);color:#fff;font-weight:700;border-radius:10px;padding:6px 10px;font-size:14px;letter-spacing:.3px}
+h1{font-size:28px;margin:0;line-height:1.15}
+.sub{color:var(--muted);margin:4px 0 22px}
+.prompt{font-size:22px;font-weight:700;margin:10px 0 4px}
+.prompt-sub{color:var(--muted);margin:0 0 18px}
+.unit-h{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:30px 0 12px;color:var(--accent-d);padding:8px 14px;background:var(--accent-l);border-left:5px solid var(--accent);border-radius:8px}
+.unit .topic{border-top:4px solid var(--accent)}
+h1,.topic .t{letter-spacing:-.015em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.topic{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 16px 14px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s,box-shadow .15s;color:inherit}
+.topic:hover,.topic:focus-visible{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 18px rgba(30,70,45,.12);outline:none}
+.topic .num{font-size:13px;font-weight:700;color:var(--accent)}
+.topic .t{font-size:18px;font-weight:700;line-height:1.2}
+.topic .b{font-size:14.5px;color:var(--muted)}
+.topic .meta{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted)}
+.score-pill{font-weight:700;border-radius:999px;padding:2px 10px;font-size:13px}
+.score-pill.good{background:var(--accent-l);color:var(--accent-d)}
+.score-pill.mid{background:#fdf1d8;color:#8a5d06}
+.score-pill.low{background:var(--red-l);color:var(--red)}
+.foot{margin-top:26px;color:var(--muted);font-size:14px}
+/* steps */
+.crumbs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.back{background:none;border:none;color:var(--accent);font-weight:700;padding:6px 0}
+.steps{display:flex;gap:6px;margin-left:auto}
+.step{font-size:13.5px;font-weight:700;border-radius:999px;padding:4px 12px;background:#e7ece9;color:var(--muted)}
+.step.on{background:var(--accent);color:#fff}
+.step.done{background:var(--accent-l);color:var(--accent-d)}
+h2{font-size:24px;margin:0 0 4px;line-height:1.2}
+.lead{color:var(--muted);margin:0 0 14px}
+/* slide viewer */
+.viewer{background:#16211b;border-radius:14px;padding:10px;position:relative}
+.slide-img{width:100%;aspect-ratio:16/9;object-fit:contain;display:block;border-radius:8px;background:#fff;cursor:zoom-in}
+.vbar{display:flex;align-items:center;gap:10px;margin-top:10px}
+.nav{background:#fff;border:none;border-radius:10px;padding:9px 16px;font-weight:700;color:var(--ink)}
+.nav:disabled{opacity:.35;cursor:default}
+.count{color:#cfe0d6;font-weight:700;flex:1;text-align:center}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px}
+.thumb{flex:0 0 auto;width:118px;aspect-ratio:16/9;border:3px solid transparent;border-radius:8px;padding:0;background:#fff;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.on{border-color:var(--accent)}
+.go-row{display:flex;justify-content:flex-end;margin-top:16px;gap:10px;flex-wrap:wrap}
+.btn{border:none;border-radius:12px;padding:12px 20px;font-weight:700;font-size:16px}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-d)}
+.btn.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+/* quiz */
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:20px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.qnum{font-weight:700;color:var(--muted);font-size:14px}
+.src{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px}
+.src.sg{background:var(--blue-l);color:var(--blue)}
+.src.ex{background:#eef0ee;color:var(--muted)}
+.progress{height:8px;background:#e6ece8;border-radius:99px;overflow:hidden;margin-bottom:16px}
+.progress>div{height:100%;background:var(--accent);transition:width .25s}
+.qtext{font-size:19px;font-weight:700;margin:4px 0 14px}
+.fig{display:block;max-width:100%;max-height:330px;margin:0 auto 14px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px}
+.figlabel{text-align:center;font-size:13.5px;color:var(--muted);margin:-8px 0 14px;font-weight:700}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--accent);background:#f7fbf8}
+.opt .L{flex:0 0 28px;height:28px;border-radius:50%;background:#eef2ef;display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--accent);background:var(--accent-l)}
+.opt.right .L{background:var(--accent);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--red-l)}
+.opt.wrong .L{background:var(--red);color:#fff}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--accent-l);border-left:6px solid var(--accent)}
+.fb.no{background:var(--red-l);border-left:6px solid var(--red)}
+.fb b{display:block;font-size:17px;margin-bottom:3px}
+.fb .slide-link{margin-top:8px;background:none;border:none;color:var(--blue);font-weight:700;padding:0;text-decoration:underline}
+.mini-slide{margin-top:10px;display:none}
+.mini-slide.show{display:block}
+.mini-slide img{width:100%;max-width:640px;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}
+/* label questions */
+.lab-wrap{position:relative;max-width:640px;margin:0 auto 14px}
+.lab-wrap img{width:100%;display:block;border:1px solid var(--line);border-radius:10px;background:#fff}
+.mk{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;border:3px solid #fff;background:var(--blue);color:#fff;font-weight:700;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.3);padding:0}
+.mk.sel{background:var(--gold);transform:translate(-50%,-50%) scale(1.15)}
+.mk.ok{background:var(--accent)} .mk.bad{background:var(--red)}
+.mk-tag{position:absolute;transform:translate(20px,-50%);background:#fff;border:2px solid var(--blue);border-radius:8px;padding:1px 7px;font-size:13px;font-weight:700;white-space:nowrap;pointer-events:none;display:none;max-width:45%;overflow:hidden;text-overflow:ellipsis}
+.mk-tag.show{display:block}
+.mk-tag.below{transform:translate(-50%,20px)}
+.bank{text-align:center;font-size:15px;margin:0 0 12px;color:var(--muted)}
+.bank b{color:var(--ink)}
+.lab-inputs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.lab-row{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.lab-row.sel{border-color:var(--gold)}
+.lab-row.ok{border-color:var(--accent);background:var(--accent-l)}
+.lab-row.bad{border-color:var(--red);background:var(--red-l)}
+.lab-row .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.lab-row input{flex:1;min-width:0;border:none;background:transparent;font:inherit;font-size:16px;padding:4px;outline:none}
+.lab-row .u{color:var(--muted);font-size:14px}
+.lab-row .r{font-size:13.5px;font-weight:700;white-space:nowrap}
+.lab-row.ok .r{color:var(--accent-d)} .lab-row.bad .r{color:var(--red)}
+.check-row{display:flex;justify-content:flex-end;margin-top:14px}
+.opt.right{border-color:#2f7d4f;background:#e3f2e8}.opt.right .L{background:#2f7d4f;color:#fff}
+.fb.ok{background:#e3f2e8;border-left-color:#2f7d4f}
+.lab-row.ok{border-color:#2f7d4f;background:#e3f2e8}.lab-row.ok .r{color:#225f3b}.mk.ok{background:#2f7d4f}
+.score-pill.good{background:#e3f2e8;color:#225f3b}
+/* results */
+.result{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:26px;text-align:center}
+.big{font-size:56px;font-weight:700;line-height:1;margin:6px 0}
+.result p{color:var(--muted);margin:6px 0 18px}
+.missed{text-align:left;margin:18px 0 6px}
+.missed li{margin-bottom:10px}
+.missed .ans{color:var(--accent-d);font-weight:700}
+.result .go-row{justify-content:center}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(10,16,12,.9);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.lb.show{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
+.lb .x{position:absolute;top:12px;right:16px;background:#fff;border:none;border-radius:50%;width:40px;height:40px;font-size:22px;font-weight:700}
+@media (max-width:600px){
+  h1{font-size:23px}.prompt{font-size:19px}.steps{margin-left:0}
+  .thumb{width:92px}.qtext{font-size:17.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged slide"><button class="x" aria-label="Close" id="lbx">×</button><img id="lbimg" alt=""></div>
+
+<script src="data.js"></script>
+<script src="data2.js"></script>
+<script>
+const app = document.getElementById('app');
+const LET = ['A','B','C','D','E'];
+const FIGS = (typeof UNIT_FIGS!=='undefined')?UNIT_FIGS:{};
+const slideSrc = s => 'slides/' + s + '.jpg';
+let state = {view:'home'};
+
+// per-browser best scores (optional; page works without it)
+function loadScores(){ try{ return JSON.parse(localStorage.getItem('chem-s1final-scores')||'{}'); }catch(e){ return {}; } }
+function saveScore(id, right, total){
+  try{ const s=loadScores(); const prev=s[id]; if(!prev || right/total >= prev.r/prev.t){ s[id]={r:right,t:total}; } localStorage.setItem('chem-s1final-scores',JSON.stringify(s)); }catch(e){}
+}
+const esc = t => String(t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function pillClass(r,t){ const p=r/t; return p>=.85?'good':p>=.6?'mid':'low'; }
+
+function home(){
+  state = {view:'home'}; setUnit(null);
+  if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+  const scores = loadScores();
+  app.innerHTML = `
+    <header class="top"><span class="badge">CP Chemistry</span><h1>Semester 1 Final Study Tool</h1></header>
+    <p class="sub">Units 1–6 · Final exam review</p>
+    ${UNITS.map(u=>`<section class="unit" style="--accent:${u.c};--accent-d:${u.d};--accent-l:${u.l}"><h2 class="unit-h">${esc(u.title)}</h2><div class="grid">
+      ${TOPICS.map((t,i)=>[t,i]).filter(([t])=>t.unit===u.id).map(([t,i])=>{
+        const sc = scores[t.id];
+        return `<button class="topic" data-id="${t.id}">
+          <span class="num">TOPIC ${i+1}</span>
+          <span class="t">${esc(t.title)}</span>
+          <span class="b">${esc(t.blurb)}</span>
+          <span class="meta"><span>${t.slides.length} slides · ${t.qs.length} questions</span>
+          ${sc?`<span class="score-pill ${pillClass(sc.r,sc.t)}">Best: ${sc.r}/${sc.t}</span>`:''}</span>
+        </button>`;}).join('')}
+    </div></section>`).join('')}
+    </div>`;
+  app.querySelectorAll('.topic').forEach(b=>b.onclick=()=>openTopic(b.dataset.id));
+  window.scrollTo(0,0);
+}
+
+function crumbs(t, step){
+  const lab=['Review slides','Questions','Results'];
+  return `<div class="crumbs"><button class="back" id="back">← All topics</button>
+    <div class="steps">${lab.map((l,i)=>`<span class="step ${i===step?'on':i<step?'done':''}">${i+1}. ${l}</span>`).join('')}</div></div>`;
+}
+
+function setUnit(uid){
+  const r=document.documentElement.style, u=UNITS.find(x=>x.id===uid);
+  for(const [k,v] of [['--accent',u?u.c:''],['--accent-d',u?u.d:''],['--accent-l',u?u.l:'']]) v?r.setProperty(k,v):r.removeProperty(k);
+}
+function openTopic(id, slideIdx=0){
+  const t = TOPICS.find(x=>x.id===id); if(!t) return home();
+  setUnit(t.unit);
+  if(!t.slides.length){ if(location.hash !== '#'+id) history.replaceState(null,'','#'+id); return startQuiz(t, t.qs.map((_,k)=>k)); }
+  state = {view:'slides', t, i:slideIdx};
+  if(location.hash !== '#'+id) history.replaceState(null,'','#'+id);
+  renderSlides();
+  window.scrollTo(0,0);
+}
+
+function renderSlides(){
+  const {t,i} = state;
+  app.innerHTML = crumbs(t,0) + `
+    <h2>${esc(t.title)}</h2>
+    <p class="lead">Tap a slide to enlarge.</p>
+    <div class="viewer">
+      <img class="slide-img" id="simg" src="${slideSrc(t.slides[i])}" alt="Slide ${i+1} of ${t.slides.length}">
+      <div class="vbar">
+        <button class="nav" id="prev" ${i===0?'disabled':''}>← Back</button>
+        <span class="count">Slide ${i+1} of ${t.slides.length}</span>
+        <button class="nav" id="next" ${i===t.slides.length-1?'disabled':''}>Next →</button>
+      </div>
+      <div class="thumbs" id="thumbs">${t.slides.map((s,k)=>`<button class="thumb ${k===i?'on':''}" data-k="${k}" aria-label="Slide ${k+1}"><img src="${slideSrc(s)}" alt="" loading="lazy"></button>`).join('')}</div>
+    </div>
+    <div class="go-row"><button class="btn primary" id="go">Start questions →</button></div>`;
+  document.getElementById('back').onclick=home;
+  document.getElementById('prev').onclick=()=>{state.i--;renderSlides();};
+  document.getElementById('next').onclick=()=>{state.i++;renderSlides();};
+  document.getElementById('simg').onclick=()=>zoom(slideSrc(t.slides[state.i]));
+  app.querySelectorAll('.thumb').forEach(b=>b.onclick=()=>{state.i=+b.dataset.k;renderSlides();});
+  document.getElementById('go').onclick=()=>startQuiz(t, t.qs.map((_,k)=>k));
+  const on = app.querySelector('.thumb.on'); if(on) on.scrollIntoView({block:'nearest',inline:'center'});
+  // preload neighbors
+  [i+1,i-1].forEach(k=>{ if(t.slides[k]){ const im=new Image(); im.src=slideSrc(t.slides[k]); } });
+}
+
+function startQuiz(t, order){
+  state = {view:'quiz', t, order, pos:0, right:0, missed:[], answered:false, firstTry: order.length===t.qs.length};
+  renderQ(); window.scrollTo(0,0);
+}
+
+function renderQ(){
+  const {t,order,pos} = state;
+  const q = t.qs[order[pos]];
+  const isSG = (q.src||'').startsWith('Study');
+  if(q.type==='label') return renderLabel(q, isSG);
+  app.innerHTML = crumbs(t,1) + `
+    <h2>${esc(t.title)}</h2>
+    <div class="progress"><div style="width:${(pos/order.length)*100}%"></div></div>
+    <div class="qcard">
+      <div class="qhead"><span class="qnum">Question ${pos+1} of ${order.length}</span></div>
+      ${q.fig?`<img class="fig" src="${FIGS[q.fig].src}" alt="${FIGS[q.fig].label}"><div class="figlabel">${FIGS[q.fig].label}</div>`:''}
+      <div class="qtext">${esc(q.q)}</div>
+      <div class="opts">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="L">${LET[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+      <div class="fb" id="fb"></div>
+    </div>`;
+  document.getElementById('back').onclick=home;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+}
+
+function answer(k){
+  if(state.answered) return; state.answered = true;
+  const {t,order,pos} = state; const q = t.qs[order[pos]];
+  const ok = k===q.a;
+  if(ok) state.right++; else state.missed.push(order[pos]);
+  app.querySelectorAll('.opt').forEach(b=>{ const j=+b.dataset.k; b.disabled=true; if(j===q.a) b.classList.add('right'); else if(j===k) b.classList.add('wrong'); });
+  const fb = document.getElementById('fb');
+  const last = pos===order.length-1;
+  fb.className = 'fb show ' + (ok?'ok':'no');
+  fb.innerHTML = `<b>${ok?'Correct.':'Incorrect. Answer: '+LET[q.a]+'.'}</b>${esc(q.ex)}
+    ${q.s?`<div><button class="slide-link" id="sl">Show slide</button></div><div class="mini-slide" id="ms"><img src="${slideSrc(q.s)}" alt="Slide for this question"></div>`:''}
+    <div class="go-row"><button class="btn primary" id="nx">${last?'Results →':'Next →'}</button></div>`;
+  if(q.s){
+    document.getElementById('sl').onclick=()=>{ const m=document.getElementById('ms'); m.classList.toggle('show'); };
+    document.querySelector('#ms img').onclick=()=>zoom(slideSrc(q.s));
+  }
+  document.getElementById('nx').onclick=()=>{ if(last) results(); else { state.pos++; state.answered=false; renderQ(); } };
+  fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function results(){
+  const {t,order,right,missed,firstTry} = state;
+  if(firstTry) saveScore(t.id,right,order.length);
+  const pct = Math.round(100*right/order.length);
+  state.view='results';
+  app.innerHTML = crumbs(t,2) + `
+    <div class="result">
+      <h2>${esc(t.title)}</h2>
+      <div class="big" style="color:${pct>=80?'#2f7d4f':pct>=60?'var(--gold)':'var(--red)'}">${right} / ${order.length}</div>
+      ${missed.length?`<div class="missed"><b>Missed:</b><ol>${missed.map(k=>{const q=t.qs[k];return q.type==='label' ? `<li>${esc(q.q)}<br><span class="ans">Answer: ${q.blanks.map((b,i)=>(i+1)+'. '+esc(b.show)).join(', ')}</span></li>` : `<li>${esc(q.q)}<br><span class="ans">Answer: ${LET[q.a]}. ${esc(q.o[q.a])}</span></li>`;}).join('')}</ol></div>`:''}
+      <div class="go-row">
+        ${missed.length?`<button class="btn primary" id="retry">Retry missed (${missed.length})</button>`:''}
+        <button class="btn ghost" id="again">Review slides</button>
+        <button class="btn ${missed.length?'ghost':'primary'}" id="pick">All topics</button>
+      </div>
+    </div>`;
+  document.getElementById('back').onclick=home;
+  document.getElementById('pick').onclick=home;
+  document.getElementById('again').onclick=()=>openTopic(t.id);
+  if(missed.length) document.getElementById('retry').onclick=()=>startQuiz(t, missed.slice());
+  window.scrollTo(0,0);
+}
+
+function renderLabel(q, isSG){
+  const {t,order,pos} = state;
+  app.innerHTML = crumbs(t,1) + `
+    <h2>${esc(t.title)}</h2>
+    <div class="progress"><div style="width:${(pos/order.length)*100}%"></div></div>
+    <div class="qcard">
+      <div class="qhead"><span class="qnum">Question ${pos+1} of ${order.length}</span></div>
+      <div class="qtext">${esc(q.q)}</div>
+      <div class="lab-wrap"><img src="${q.img}" alt="Diagram">
+        ${q.blanks.map((b,i)=>`<button class="mk" data-b="${i}" style="left:${b.x}%;top:${b.y}%" aria-label="Blank ${i+1}">${i+1}</button><span class="mk-tag${b.tag==='below'?' below':''}" id="tag${i}" style="left:${b.x}%;top:${b.y}%"></span>`).join('')}
+      </div>
+      ${q.bank?`<p class="bank"><b>Word bank:</b> ${q.bank.map(esc).join(' · ')}</p>`:''}
+      <div class="lab-inputs">${q.blanks.map((b,i)=>`<label class="lab-row" id="row${i}"><span class="n">${i+1}</span><input data-b="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" ${q.kind==='number'?'inputmode="decimal"':''}>${q.unit?`<span class="u">${q.unit}</span>`:''}<span class="r" id="r${i}"></span></label>`).join('')}</div>
+      <div class="check-row"><button class="btn primary" id="chk">Check</button></div>
+      <div class="fb" id="fb"></div>
+    </div>`;
+  document.getElementById('back').onclick=home;
+  const inputs=[...app.querySelectorAll('.lab-row input')];
+  const select=i=>{ app.querySelectorAll('.mk,.lab-row').forEach(e=>e.classList.remove('sel')); app.querySelector(`.mk[data-b="${i}"]`).classList.add('sel'); document.getElementById('row'+i).classList.add('sel'); };
+  app.querySelectorAll('.mk').forEach(m=>m.onclick=()=>{ if(state.answered) return; const i=+m.dataset.b; select(i); inputs[i].focus(); });
+  inputs.forEach((inp,i)=>{
+    inp.onfocus=()=>select(i);
+    inp.oninput=()=>{ const tg=document.getElementById('tag'+i); tg.textContent=inp.value; tg.classList.toggle('show',!!inp.value.trim()); };
+    inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); if(i<inputs.length-1) inputs[i+1].focus(); else checkLabel(q); } };
+  });
+  document.getElementById('chk').onclick=()=>checkLabel(q);
+}
+
+const norm = s => String(s).toLowerCase().replace(/[^a-z]/g,'');
+function lev(a,b){ const m=a.length,n=b.length; let p=Array.from({length:n+1},(_,j)=>j); for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[n]; }
+function gradeBlank(q,i,val){
+  if(q.kind==='number'){ const v=parseFloat(String(val).replace(/[^0-9.]/g,'')); return !isNaN(v) && q.blanks[i].ans.includes(v); }
+  const n=norm(val); if(!n) return false;
+  let best=-2, bd=1e9, bl=1;
+  q.blanks.forEach((b,j)=>b.ans.forEach(a=>{ const d=lev(n,norm(a)); if(d<bd){bd=d;best=j;bl=norm(a).length;} }));
+  (q.extra||[]).forEach(a=>{ const d=lev(n,norm(a)); if(d<bd){bd=d;best=-1;bl=norm(a).length;} });
+  return best===i && bd <= Math.max(1, Math.ceil(bl/4));
+}
+function checkLabel(q){
+  if(state.answered) return;
+  const inputs=[...app.querySelectorAll('.lab-row input')];
+  if(inputs.some(x=>!x.value.trim())){ const e=inputs.find(x=>!x.value.trim()); e.focus(); return; }
+  state.answered=true;
+  let all=true;
+  inputs.forEach((inp,i)=>{
+    const ok=gradeBlank(q,i,inp.value); if(!ok) all=false;
+    inp.disabled=true;
+    document.getElementById('row'+i).classList.remove('sel');
+    document.getElementById('row'+i).classList.add(ok?'ok':'bad');
+    app.querySelector(`.mk[data-b="${i}"]`).classList.remove('sel');
+    app.querySelector(`.mk[data-b="${i}"]`).classList.add(ok?'ok':'bad');
+    document.getElementById('r'+i).textContent = ok ? '✓' : '✗ '+q.blanks[i].show;
+  });
+  document.getElementById('chk').parentElement.remove();
+  const {order,pos}=state;
+  if(all) state.right++; else state.missed.push(order[pos]);
+  const last = pos===order.length-1;
+  const fb=document.getElementById('fb');
+  fb.className='fb show '+(all?'ok':'no');
+  fb.innerHTML = `<b>${all?'Correct.':'Incorrect.'}</b>${esc(q.ex)}
+    ${q.s?`<div><button class="slide-link" id="sl">Show slide</button></div><div class="mini-slide" id="ms"><img src="${slideSrc(q.s)}" alt="Slide for this question"></div>`:''}
+    <div class="go-row"><button class="btn primary" id="nx">${last?'Results →':'Next →'}</button></div>`;
+  if(q.s){ document.getElementById('sl').onclick=()=>document.getElementById('ms').classList.toggle('show'); document.querySelector('#ms img').onclick=()=>zoom(slideSrc(q.s)); }
+  document.getElementById('nx').onclick=()=>{ if(last) results(); else { state.pos++; state.answered=false; renderQ(); window.scrollTo(0,0);} };
+  fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// lightbox
+const lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg');
+function zoom(src){ lbimg.src=src; lb.classList.add('show'); }
+function closeLb(){ lb.classList.remove('show'); }
+document.getElementById('lbx').onclick=closeLb;
+lb.onclick=e=>{ if(e.target===lb) closeLb(); };
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') return closeLb();
+  if(state.view==='slides' && !lb.classList.contains('show')){
+    if(e.key==='ArrowRight' && state.i<state.t.slides.length-1){state.i++;renderSlides();}
+    if(e.key==='ArrowLeft' && state.i>0){state.i--;renderSlides();}
+  }
+  if(e.target && e.target.tagName==='INPUT') return;
+  if(state.view==='quiz' && !state.answered && state.t.qs[state.order[state.pos]].type!=='label'){ const k='abcd'.indexOf(e.key.toLowerCase()); if(k>=0 && k<state.t.qs[state.order[state.pos]].o.length) answer(k); }
+});
+
+function route(){ const id=location.hash.slice(1); if(id && TOPICS.some(t=>t.id===id)) openTopic(id); else home(); }
+window.addEventListener('hashchange',()=>{ const id=location.hash.slice(1); if(id && (!state.t || state.t.id!==id) && TOPICS.some(t=>t.id===id)) openTopic(id); });
+route();
+</script>
+</body>
+</html>
