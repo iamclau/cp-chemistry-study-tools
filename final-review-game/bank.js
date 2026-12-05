@@ -472,3 +472,71 @@ function helpSlides(keys){ const set = new Set(); keys.forEach(k => TOPIC[k].spl
 HELP.split("|").forEach(row => { const [i, ...keys] = row.trim().split(/\s+/); BANK[+i].sl = helpSlides(keys); });
 const FINAL_HELP = [["T_en"], ["T_ioncharge", "Q_ionconfig"], ["T_ioncharge", "Q_ionconfig"], ["B_vsepr"], ["L_spectrum", "L_photon"]];
 FINALS.forEach((f, i) => { f.sl = helpSlides(FINAL_HELP[i]); });
+
+// ================= BONDING STANDARD (Ian, 12/5) =================
+// Draw the Lewis structure for context almost every time, and show it in the answer.
+// Shape and polarity answers also show the 3-D model (angles, or dipoles + δ and the net dipole).
+function A(i, figs, img){ BANK[i].ai = figs.map(f => "afigs/" + f + ".svg"); if (img !== undefined) BANK[i].img = img; }
+P(123, "Which molecule is polar: SiCl₄, SCl₂, BCl₃ or SiH₄?", null, "SCl₂"); A(123, ["l_scl2", "3dp_scl2"]);
+BANK[123].w = ["~SCl₂ is bent (2 lone pairs on S), so its two S–Cl dipoles do not cancel. The other three are symmetric."];
+P(124, "HCN:", ["How many valence electrons?", "Draw the Lewis structure."], ["10", "See drawing"]); A(124, ["l_hcn", "3d_hcn"], "");
+P(126, "H₂O:", ["Draw the Lewis structure.", "Electron geometry?", "Molecular shape?"], ["See drawing", "Tetrahedral", "Bent"]); A(126, ["l_h2o", "3d_h2o"], "");
+P(128, "OF₂:", ["How many valence electrons?", "Draw the Lewis structure."], ["20", "See drawing"]); A(128, ["l_of2", "3d_of2"]);
+P(129, "The bromite ion, [BrO₂]⁻:", ["How many valence electrons?", "Draw the Lewis structure."], ["20", "See drawing"]); A(129, ["l_bro2", "3d_bro2"]);
+P(130, "Methanol, CH₃OH:", ["How many valence electrons?", "Draw the Lewis structure."], ["14", "See drawing"]); A(130, ["l_ch3oh"]);
+P(131, "This is supposed to be phosphine, PH₃.", ["What is wrong with it?", "Draw the correct Lewis structure."], ["H can only make one bond", "See drawing"]); A(131, ["l_ph3", "3d_ph3"]);
+P(132, "CO₂:", ["Draw the Lewis structure with its bond dipoles.", "Polar or nonpolar?"], ["See drawing", "Nonpolar"]); A(132, ["l_co2", "3dp_co2"], "");
+P(133, "PBr₃ is shown in 3-D.", ["Draw its Lewis structure.", "Electron geometry?", "Molecular shape?"], ["See drawing", "Tetrahedral", "Trigonal pyramidal"]); A(133, ["l_pbr3"], "afigs/3d_pbr3.svg");
+P(134, "SeF₄ is shown in 3-D.", ["Draw its Lewis structure.", "Electron geometry?", "Molecular shape?"], ["See drawing", "Trigonal bipyramidal", "Seesaw"]); A(134, ["l_sef4"], "afigs/3d_sef4.svg");
+P(135, "XeF₄ is shown in 3-D.", ["Draw its Lewis structure.", "Electron geometry?", "Molecular shape?"], ["See drawing", "Octahedral", "Square planar"]); A(135, ["l_xef4", "3d_xef4"], "afigs/3d_xef4.svg");
+BANK[133].w = ["5 + 3(7) = 26 \" ve\"^{−}", "\"3 bonds\" + 1 \" lone pair\" = 4 \" domains\""];
+BANK[134].w = ["6 + 4(7) = 34 \" ve\"^{−}", "\"4 bonds\" + 1 \" lone pair\" = 5 \" domains\""];
+BANK[135].w = ["8 + 4(7) = 36 \" ve\"^{−}", "\"4 bonds\" + 2 \" lone pairs\" = 6 \" domains\""];
+P(136, "H₂Se:", ["How many valence electrons?", "Draw the Lewis structure.", "Electron geometry?", "Molecular shape?"], ["8", "See drawing", "Tetrahedral", "Bent"]); A(136, ["l_h2se", "3d_h2se"]);
+P(137, "The carbonate ion, [CO₃]²⁻:", ["How many valence electrons?", "Draw every resonance structure."], ["24", "3 resonance structures (see drawing)"]); A(137, ["l_co3", "3d_co3"]);
+P(138, "XeF₂:", ["Draw the Lewis structure.", "Electron geometry?", "Molecular shape?", "Bond angle?"], ["See drawing", "Trigonal bipyramidal", "Linear", "180°"]); A(138, ["l_xef2", "3d_xef2"]);
+P(139, "BF₃:", ["Draw the Lewis structure with its bond dipoles.", "Polar or nonpolar?"], ["See drawing", "Nonpolar"]); A(139, ["l_bf3", "3dp_bf3"], "");
+P(140, "OCl₂:", ["Draw the Lewis structure with its bond dipoles.", "Polar or nonpolar?"], ["See drawing", "Polar"]); A(140, ["l_ocl2", "3dp_ocl2"]);
+P(141, "CH₃F:", ["Draw the Lewis structure with its bond dipoles.", "Polar or nonpolar?"], ["See drawing", "Polar"]); A(141, ["l_ch3f", "3dp_ch3f"]);
+P(142, "I = 2.5, F = 4.0. Two IF molecules:", ["Draw both Lewis structures and show the attraction between them.", "Name the strongest intermolecular force."], ["See drawing", "Dipole–dipole"]); A(142, ["p_if"]);
+P(143, "The cyanide ion, [CN]⁻:", ["How many valence electrons?", "Draw the Lewis structure."], ["10", "See drawing"]); A(143, ["l_cn"], "");
+A(144, ["p_h2o_nh3"]);
+P(145, "Two BrF molecules:", ["Draw both Lewis structures and show the attraction.", "List every intermolecular force.", "Which is strongest?"], ["See drawing", "London dispersion, dipole–dipole", "Dipole–dipole"]); A(145, ["p_brf"]);
+P(146, "The nitrosonium ion, [NO]⁺:", ["How many valence electrons?", "Draw the Lewis structure.", "What bond holds N and O together?"], ["10", "See drawing", "Triple bond"]); A(146, ["l_no"]);
+P(147, "SF₄:", ["How many valence electrons?", "Draw the Lewis structure.", "Electron geometry?", "Molecular shape?"], ["34", "See drawing", "Trigonal bipyramidal", "Seesaw"]); A(147, ["l_sf4", "3d_sf4"]);
+P(148, "Rank from lowest to highest boiling point: H₂O, CH₄, HCl.", null, "CH₄ < HCl < H₂O"); A(148, ["l_ch4", "l_hcl", "l_h2o"]);
+BANK[148].w = ["~CH₄: London only · HCl: dipole–dipole · H₂O: hydrogen bonding (strongest)"];
+P(149, "ClF₃:", ["Draw the Lewis structure.", "Electron geometry?", "Molecular shape?"], ["See drawing", "Trigonal bipyramidal", "T-shaped"]); A(149, ["l_clf3", "3d_clf3"]);
+// draw-it clues: add the 3-D model next to the Lewis structure
+[[227, "3d_of2"], [228, "3d_hcn"], [229, "3d_ch2f2"], [230, "3d_chcl3"], [232, "3d_ncl3"], [233, "3d_nh4"], [234, "3d_h2se"], [235, "3dp_ccl4"],
+ [236, "3d_bro2"], [240, "3d_pcl3"], [241, "3d_xef2"], [242, "3d_cof2"], [243, "3dp_bf3"], [244, "3dp_ocl2"], [245, "3dp_ch3f"],
+ [247, "3d_no2"], [249, "3d_co3"], [250, "3d_so2"], [251, "3d_sf4"]].forEach(([i, f]) => BANK[i].ai = [BANK[i].ai, "afigs/" + f + ".svg"]);
+
+// ================= DAILY DOUBLES AND FINAL ROUND (Ian, 12/5: a bit harder) =================
+// A clue is a "skill" clue if it needs math, a drawing (Lewis, orbitals, 3-D), polarity, or reading a measurement.
+const SKILL = b => !!b.ai || /ruler|cyl_|he_spectrum|ms_/.test(b.img || "") || (b.w || []).some(l => /\\frac|×/.test(l))
+  || /^(Draw|Calculate|Find|Convert)/.test(b.q) || (b.p || []).some(x => /^(Draw|Find|Calculate)/.test(x));
+BANK.forEach(b => b.h = SKILL(b)
+  || (b.u === 3 && (/nuc_/.test(b.img || "") || /\^\{\d+\}/.test([].concat(b.a).join(" "))))
+  || (b.u === 6 && /\(|\)/.test(b.q + [].concat(b.a).join(" "))));
+FINALS.length = 0;
+FINALS.push(
+ {cat: "Bonding in 3-D", q: "Sulfur dioxide, SO₂:", p: ["Draw both resonance structures.", "Electron geometry and molecular shape?", "Polar or nonpolar?"],
+  a: ["See drawing", "Trigonal planar; bent", "Polar"], w: ["6 + 2(6) = 18 \" ve\"^{−}", "~3 domains (2 bonds + 1 lone pair) → bent; the S–O dipoles do not cancel."],
+  ai: ["afigs/l_so2.svg", "afigs/3d_so2.svg"], sl: helpSlides(["B_res", "B_vsepr", "B_polar"])},
+ {cat: "Light", q: "A hydrogen electron falls from n = 4 (−1.36 × 10⁻¹⁹ J) to n = 2 (−5.45 × 10⁻¹⁹ J).", p: ["Energy of the photon?", "Wavelength in nm?", "Color?"],
+  a: ["4.09 × 10^{−19} J", "486 nm", "Blue-green"], w: ["ΔE = (−1.36 × 10^{−19}) − (−5.45 × 10^{−19}) = 4.09 × 10^{−19} \" J\"",
+  "λ = \\frac{hc}{E} = \\frac{(6.626 × 10^{−34})(2.998 × 10^{8})}{4.09 × 10^{−19}} = 4.86 × 10^{−7} \" m\" = 486 \" nm\""],
+  ai: ["afigs/h_42.svg"], sl: helpSlides(["L_bohr", "L_photon", "L_spectrum"])},
+ {cat: "Heat", q: "A 75.0 g piece of metal at 95.0 °C is dropped into 150.0 g of water at 22.0 °C. Both end at 25.6 °C. Find the specific heat of the metal.",
+  a: "0.434 J/g°C", w: ["q_{\"water\"} = (150.0)(4.184)(25.6 − 22.0) = 2.26 × 10^{3} \" J\"", "q_{\"metal\"} = −2.26 × 10^{3} \" J\"",
+  "c = \\frac{q}{mΔT} = \\frac{−2.26 × 10^{3}}{(75.0)(25.6 − 95.0)} = 0.434 \" J/g°C\""], sl: helpSlides(["E_heat", "E_q"])},
+ {cat: "Electrons", q: "The iron(III) ion, Fe³⁺:", p: ["Write its noble gas configuration.", "Draw the 4s and 3d orbital diagram.", "How many unpaired electrons?"],
+  a: ["[Ar] 3d^{5}", "See drawing", "5"], w: ["\"Fe: \" [\"Ar\"] 4s^{2} 3d^{6} → \"lose 2 from 4s, then 1 from 3d\" → [\"Ar\"] 3d^{5}"],
+  ai: ["afigs/o_fe3.svg"], sl: helpSlides(["Q_noble", "Q_ionconfig", "Q_orbdiag"])},
+ {cat: "Measurement", q: "A rock has a mass of 45.62 g. Dropping it into a 50 mL cylinder (marked every 1 mL) raises the water from 22.4 mL to 37.9 mL. Find its density with correct sig figs.",
+  a: "2.94 g/mL", w: ["V = 37.9 − 22.4 = 15.5 \" mL\"", "D = \\frac{45.62 \" g\"}{15.5 \" mL\"} = 2.943 → 2.94 \" g/mL\" (3 \" sig figs\")"],
+  sl: helpSlides(["M_reading", "M_density", "M_calc"])},
+ {cat: "Formulas", q: "Write the formula for each compound:", p: ["iron(III) sulfate", "dinitrogen pentoxide", "ammonium phosphate"],
+  a: ["Fe_{2}(SO_{4})_{3}", "N_{2}O_{5}", "(NH_{4})_{3}PO_{4}"], w: ["2(+3) + 3(−2) = 0   3(+1) + (−3) = 0"], sl: helpSlides(["N_poly", "N_varcharge", "N_molecular"])}
+);

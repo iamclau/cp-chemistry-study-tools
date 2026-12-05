@@ -105,14 +105,14 @@ button{font:inherit;cursor:pointer}
 .card .kq{font-family:Georgia,"Times New Roman",serif;font-weight:bold;font-size:calc(2.5vh*var(--k));line-height:1.35;color:#d9dcff;text-shadow:.25vh .25vh 0 #000;max-width:62vw}
 .parts{display:table;text-align:left;margin:.4em auto 0}
 .parts div{margin:.15em 0}
-.card .ka{font-family:Georgia,"Times New Roman",serif;font-weight:bold;font-size:calc(5.4vh*var(--k));line-height:1.25;color:var(--gold);text-shadow:.45vh .45vh 0 #000}
+.card .ka{font-family:Georgia,"Times New Roman",serif;font-weight:bold;font-size:calc(4.8vh*var(--k));line-height:1.25;color:var(--gold);text-shadow:.45vh .45vh 0 #000}
 .card .kw div{color:#fff;font-size:calc(3.3vh*var(--k));line-height:1.6;text-shadow:.25vh .25vh 0 #000}
 .card .kw .tx{font-family:Georgia,"Times New Roman",serif}
 .card math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math;font-size:1.05em;color:#fff}
 .card mtext{font-family:"Cambria Math","STIX Two Math",math;font-style:normal}
 .card .kfig:empty{display:none}
-.card .kfig{background:#fff;border-radius:1vh;padding:1vh;box-shadow:0 .6vh 2vh rgba(0,0,0,.4)}
-.card .kfig img{display:block;height:calc(32vh*var(--k));max-width:56vw;object-fit:contain}
+.card .kfig{background:#fff;border-radius:1vh;padding:1vh 1.4vw;box-shadow:0 .6vh 2vh rgba(0,0,0,.4);display:flex;align-items:center;gap:2vw;max-width:64vw}
+.card .kfig img{display:block;height:calc(36vh*var(--k));min-width:0;max-width:100%;flex:0 1 auto;object-fit:contain}
 .card .ksrc{font-size:1.6vh;color:#9aa0ff;letter-spacing:.06em}
 #kSide{display:none;width:27vw;flex:none;flex-direction:column;justify-content:flex-end;padding:0 1.6vw 1vh 0}
 #clue.showans #kSide,#clue.hint #kSide{display:flex}
@@ -137,11 +137,9 @@ button{font:inherit;cursor:pointer}
 <body>
 
 <section id="start" class="screen on">
-  <div class="logo">CHEMISTRY FINAL REVIEW<small>CP CHEMISTRY · SEMESTER 1 · UNITS 1–6</small></div>
+  <div class="logo">CHEMISTRY FINAL REVIEW</div>
   <div class="pick">How many teams?</div>
   <div class="pick-row" id="teamPick"></div>
-  <div class="pick">Timer for each clue</div>
-  <div class="pick-row" id="timePick"></div>
   <button class="go" id="goBtn">Start game</button>
   <button class="resume" id="resumeBtn" hidden>Resume the last game</button>
 </section>
@@ -153,7 +151,7 @@ button{font:inherit;cursor:pointer}
 
 <section id="clue" class="screen">
   <div class="head"><span id="cCat"></span>
-    <span class="clock"><button class="snd" id="sndClue">Sound on</button><button id="tPause">Pause</button><button id="tMore">+1 min</button><button id="tStop">Stop</button><span class="tm" id="tShow">3:00</span></span>
+    <span class="clock"><button class="snd" id="sndClue">Sound on</button><button id="tPause">Pause</button><button id="tMore">+30 sec</button><button id="tStop">Stop</button><span class="tm" id="tShow">1:00</span></span>
   </div>
   <div class="dd" id="cDD"></div>
   <div class="mid">
@@ -166,7 +164,7 @@ button{font:inherit;cursor:pointer}
       <div class="ka" id="kA"></div>
       <div class="kw" id="kW"></div>
       <div class="kfig" id="kFig"></div>
-      <div class="ksrc" id="kSrc"></div>
+      
     </div>
     <aside id="kSide"><div class="kslide"><div class="ttl" id="kTtl">Class slides</div><img id="kImg" alt="">
       <div class="nav"><button id="kPrev">‹</button><span id="kCap"></span><button id="kNext">›</button></div></div></aside>
@@ -188,7 +186,7 @@ const CATS = [
   {t:"Electrons & Trends", u:"Unit 4"}, {t:"Bonding", u:"Unit 5"}, {t:"Naming & Formulas", u:"Unit 6"}
 ];
 const VALUES = [200, 400, 600, 800, 1000];
-const KEY = "chem-s1-quizboard-v4", SEEN = "chem-s1-quizboard-seen-v3", SNDKEY = "chem-s1-quizboard-sound";
+const KEY = "chem-s1-quizboard-v5", SEEN = "chem-s1-quizboard-seen-v5", SNDKEY = "chem-s1-quizboard-sound";
 const $ = id => document.getElementById(id);
 const show = (...ids) => document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", ids.includes(s.id)));
 const money = v => (v < 0 ? "−$" : "$") + Math.abs(v).toLocaleString();
@@ -279,7 +277,7 @@ function setSound(on){
 }
 
 let S = null;          // game state
-let setup = {teams: 4, mins: 3};
+let setup = {teams: 4, mins: 1};
 const save = () => store.set(KEY, S);
 
 // ---------- start screen ----------
@@ -290,7 +288,6 @@ function pickRow(el, opts, key, fmt){
 }
 function initStart(){
   pickRow($("teamPick"), [2,3,4,5,6,7,8], "teams", v => v);
-  pickRow($("timePick"), [1,2,3,4,5], "mins", v => v + " min");
   $("goBtn").onclick = newGame;
   const old = store.get(KEY);
   $("resumeBtn").hidden = !(old && old.grid);
@@ -308,9 +305,15 @@ function newGame(){
     seen.add(pickQ.id);
     return {id: pickQ.id, used: 0};
   }));
-  store.set(SEEN, [...seen]);
   const dd = new Set();
   while (dd.size < 2) dd.add(Math.floor(Math.random() * 6) + "-" + (2 + Math.floor(Math.random() * 3)));
+  // Daily Doubles always land on a skill clue (math, drawing, 3-D, polarity, measurement) from the same unit
+  const onBoard = new Set(grid.flat().map(g => g.id));
+  dd.forEach(k => { const [ci, r] = k.split("-").map(Number);
+    let pool = CLUES.filter(q => q.u === ci + 1 && q.h && q.t >= 3 && !onBoard.has(q.id));
+    const fresh = pool.filter(q => !seen.has(q.id)); if (fresh.length) pool = fresh;
+    if (pool.length) { const q = pool[Math.floor(Math.random() * pool.length)]; grid[ci][r].id = q.id; onBoard.add(q.id); seen.add(q.id); } });
+  store.set(SEEN, [...seen]);
   const fin = FINALS[Math.floor(Math.random() * FINALS.length)];
   S = {teams: Array.from({length: setup.teams}, (_, i) => ({n: "Team " + (i + 1), s: 0})), grid, dd: [...dd], mins: setup.mins, final: fin, wagers: null};
   save(); drawBoard(); show("game");
@@ -364,7 +367,7 @@ function tick(){
   else if (tRun && tLeft <= 0) { tRun = false; musicStop(); sfx("time"); }
 }
 $("tPause").onclick = () => { if (tLeft <= 0) return; tRun = !tRun; tLast = performance.now(); $("tPause").textContent = tRun ? "Pause" : "Resume"; tRun ? musicStart(false) : musicStop(); tick(); };
-$("tMore").onclick = () => { tLeft = Math.max(tLeft, 0) + 60; if (!tRun) { tRun = true; tLast = performance.now(); $("tPause").textContent = "Pause"; musicStart(false); } tick(); };
+$("tMore").onclick = () => { tLeft = Math.max(tLeft, 0) + 30; if (!tRun) { tRun = true; tLast = performance.now(); $("tPause").textContent = "Pause"; musicStart(false); } tick(); };
 $("tStop").onclick = () => { tRun = false; musicStop(); tick(); };
 $("sndClue").onclick = () => setSound(!SND.on);
 
@@ -410,7 +413,7 @@ function showClue(){
   $("cDD").style.display = cur.dd ? "block" : "none";
   $("cDD").textContent = cur.dd ? "Daily Double · " + money(cur.val * 2) : "";
   setCtrl([["Show answer", reveal, "main"], [`Help slides (${(cur.c.sl || []).length})`, toggleHint, "ghost"], ["Back to board", closeClue, "ghost"]]);
-  timerStart(S.mins * 60);
+  timerStart(60);
   show("clue");
 }
 const DECK = {u1s1: "Unit 1 slides, part 1", u1s2: "Unit 1 slides, part 2", u1s3: "Unit 1 slides, part 3", u2: "Unit 2 slides",
@@ -430,13 +433,13 @@ function drawSlide(){
   $("kSide").style.visibility = "visible";
   const id = SL[SLi];
   $("kImg").src = "slides/" + id + ".jpg";
-  $("kTtl").textContent = `Class slides · ${SLi + 1} of ${SL.length}`;
-  $("kCap").textContent = slideLabel(id);
+  $("kTtl").textContent = "Class slides";
+  $("kCap").textContent = `${SLi + 1} of ${SL.length}`;
   $("kPrev").disabled = SLi === 0; $("kNext").disabled = SLi === SL.length - 1;
   if ($("zoom").classList.contains("on")) zoomDraw();
 }
 function stepSlide(d){ if (!SL.length) return; SLi = Math.min(Math.max(SLi + d, 0), SL.length - 1); drawSlide(); }
-function zoomDraw(){ const z = $("zoom"); z.querySelector("img").src = "slides/" + SL[SLi] + ".jpg"; $("zCap").textContent = `${slideLabel(SL[SLi])} · ${SLi + 1} of ${SL.length}`; }
+function zoomDraw(){ const z = $("zoom"); z.querySelector("img").src = "slides/" + SL[SLi] + ".jpg"; $("zCap").textContent = `${SLi + 1} of ${SL.length}`; }
 $("kPrev").onclick = () => stepSlide(-1); $("kNext").onclick = () => stepSlide(1);
 $("kImg").onclick = () => { zoomDraw(); $("zoom").classList.add("on"); };
 $("zPrev").onclick = e => { e.stopPropagation(); stepSlide(-1); };
@@ -447,9 +450,8 @@ function showCard(q, c){   // c = {q, p, a, w, img, ai, sl, src}
   $("kQ").innerHTML = qHTML(c);
   $("kA").innerHTML = aHTML(c);
   $("kW").innerHTML = (c.w || []).map(workHTML).join("");
-  const fig = c.ai || c.img;
-  $("kFig").innerHTML = fig ? `<img src="${fig}" alt="">` : "";
-  $("kSrc").textContent = c.src || "";
+  const figs = [].concat(c.ai || c.img || []).filter(Boolean);
+  $("kFig").innerHTML = figs.map(f => `<img src="${f}" alt="">`).join("");
   $("clue").classList.remove("hint"); $("clue").classList.add("showans");
   fitCard();
   $("card").querySelectorAll("img").forEach(im => { if (!im.complete) im.onload = fitCard; });
@@ -508,7 +510,7 @@ function finalClue(){
   fillClue("Final round · " + S.final.cat, S.final);
   $("cDD").style.display = "none";
   setCtrl([["Show answer", finalReveal, "main"], [`Help slides (${(S.final.sl || []).length})`, toggleHint, "ghost"]]);
-  timerStart(S.mins * 60); show("clue");
+  timerStart(60); show("clue");
 }
 function finalReveal(){
   timerStop(); showCard(S.final.q, S.final);
