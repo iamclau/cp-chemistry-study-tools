@@ -8,11 +8,11 @@ main{max-width:880px;margin:0 auto;padding:20px 16px 60px}
 .top{font-size:13px;color:var(--mute);margin-bottom:6px}
 h1{font-size:28px;margin:0 0 6px}.q{font-size:17px;margin:0 0 18px;color:#333}
 .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
-.step h2{font-size:15px;margin:0 0 10px;color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
+.step h2{font-size:16px;margin:0 0 10px;color:var(--blue);letter-spacing:.01em}
 .fig{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center;margin:4px 0 10px}
-.fig img{max-width:100%;height:230px;width:auto}
+.fig img{max-width:100%;height:auto;max-height:240px}
 .fig img.pw{height:auto;width:100%;max-width:620px}
-@media(max-width:600px){.fig img{height:170px}}
+@media(max-width:600px){.fig img{max-height:180px}}
 .step p{margin:6px 0;font-size:17px;line-height:1.45}
 .math{font-weight:bold}.red{color:var(--red);font-weight:bold}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
@@ -33,56 +33,18 @@ nav{margin-top:26px;display:flex;gap:8px;flex-wrap:wrap}nav a{font-size:14px;col
 nav a.cur{background:var(--blue);color:#fff}
 </style></head><body><main id="app"></main>
 <script>
-const P={
-hcl:{n:1,title:"HCl and HCl",q:"Draw the Lewis structure of each molecule. Draw every force between them with a dashed line and name it.",
- steps:[
-  {h:"1 · Lewis structure and bond type",img:["hcl_delta.svg"],p:["H and Cl share one pair. Cl keeps 3 lone pairs.",
-   "<span class=math>ΔEN = 3.0 − 2.1 = 0.9</span> → polar bond. Cl pulls the shared electrons: <span class=red>Cl is δ−, H is δ+</span>."]},
-  {h:"2 · Is the molecule polar?",img:[],p:["Only one bond, so nothing can cancel it. <b>HCl is polar</b>: it has a δ+ end and a δ− end."]},
-  {h:"3 · Forces between two HCl",img:["hcl_pair.svg"],wide:1,p:["The δ+ H of one molecule is attracted to the δ− Cl of the next: <b>dipole–dipole</b>.",
-   "No hydrogen bond: the H is on Cl, not on N, O or F."],forces:[1,1,0]}],
- tr:{q:"Two H₂S molecules (S in the middle, bonded to 2 H, 2 lone pairs on S). Which forces act between them?",img:"",ans:[1,1,0],
-  why:"S–H: 2.5 − 2.1 = 0.4 → polar bond. H₂S is bent with lone pairs on S, so it is polar: <b>dipole–dipole</b> (+ London). H is on S, not N, O or F: no hydrogen bond.",
-  aimg:["h2s_3d.svg","h2s_pair.svg"]}},
-nh3:{n:2,title:"NH₃ and NH₃",q:"Draw the Lewis structure of each molecule. Draw every force between them with a dashed line and name it.",
- steps:[
-  {h:"1 · Lewis structure and bond type",img:["nh3_lewis.svg"],p:["N in the middle, 3 single bonds to H, <b>1 lone pair on N</b>.",
-   "<span class=math>ΔEN = 3.0 − 2.1 = 0.9</span> → polar bonds. <span class=red>N is δ−, each H is δ+</span>."]},
-  {h:"2 · Is the molecule polar?",img:["nh3_3d.svg"],p:["The lone pair pushes the H's down into a trigonal pyramid. The bond pulls all point up toward N and add together (blue arrow): <b>NH₃ is polar</b>."]},
-  {h:"3 · Forces between two NH₃",img:["nh3_pair.svg"],wide:1,p:["The δ+ H on N of one molecule is attracted to the lone pair on N of the next: <b>hydrogen bond</b> (H on N, O or F).",
-   "Strongest force: hydrogen bond."],forces:[1,1,1]}],
- tr:{q:"Two H₂O molecules (O in the middle, bonded to 2 H, 2 lone pairs on O). Which forces act between them?",img:"",ans:[1,1,1],
-  why:"O–H: 3.5 − 2.1 = 1.4 → polar bonds. Water is bent with lone pairs on O, so it is polar. H is bonded to O, so the δ+ H of one water is pulled to a lone pair on O of the next: <b>hydrogen bond</b> (strongest), plus dipole–dipole and London.",
-  aimg:["h2o_3d.svg","h2o_pair.svg"]}},
-ch4:{n:3,title:"CH₄ and CH₄",q:"Draw the Lewis structure of each molecule. Draw every force between them with a dashed line and name it.",
- steps:[
-  {h:"1 · Lewis structure and bond type",img:["ch4_lewis.svg"],p:["C in the middle, 4 single bonds to H, <b>no lone pairs</b>.",
-   "<span class=math>ΔEN = 2.5 − 2.1 = 0.4</span> → each C–H bond counts as polar in our class."]},
-  {h:"2 · Is the molecule polar?",img:["ch4_3d.svg"],p:["4 identical bonds point to the corners of a tetrahedron with no lone pairs. The 4 pulls cancel (no net arrow): <b>CH₄ is nonpolar</b>."]},
-  {h:"3 · Forces between two CH₄",img:["ch4_pair.svg"],wide:1,p:["No δ+ or δ− ends, so no dipole–dipole. H is on C, so no hydrogen bond.",
-   "Only <b>London dispersion</b>: electrons shift for an instant and attract the next molecule."],forces:[1,0,0]}],
- tr:{q:"Two CCl₄ molecules (C in the middle, 4 single bonds to Cl, 3 lone pairs on each Cl). Which forces act between them?",img:"",ans:[1,0,0],
-  why:"C–Cl: 3.0 − 2.5 = 0.5 → polar bonds, but CCl₄ is a symmetric tetrahedron with no lone pairs on C, so the pulls cancel: nonpolar. <b>London dispersion only</b>.",
-  aimg:["ccl4_3d.svg","ccl4_pair.svg"]}},
-aa:{n:4,title:"Glycine and alanine",q:"Name the intermolecular force shown by each dashed line, A and B.",
- steps:[
-  {h:"1 · Zoom in on the dashed line",img:["aa_pair.svg"],wide:1,p:["Each dashed line joins an <b>H on N</b> of one amino acid to the <b>O of a C=O</b> on the other."]},
-  {h:"2 · Why the ends attract",img:[],p:["N–H: <span class=math>3.0 − 2.1 = 0.9</span> → <span class=red>H is δ+</span>. C=O: <span class=math>3.5 − 2.5 = 1.0</span> → <span class=red>O is δ−</span> and has lone pairs."]},
-  {h:"3 · Name the force",img:[],p:["An H bonded to N, attracted to a lone pair on O: <b>A and B are both hydrogen bonds</b>.",
-   "(Dipole–dipole and London are also present between the molecules.)"],forces:[1,1,1]}],
- tr:{q:"Methanol (CH₃OH) and water. Name the force shown by the dashed line.",img:"meoh_q.svg",ans:[0,0,1],one:1,
-  why:"The line joins the H on O of methanol to a lone pair on the O of water. H bonded to O + lone pair on O = <b>hydrogen bond</b>.",
-  aimg:["meoh_pair.svg"]}}};
+const P={"hcl": {"n": 1, "title": "HCl and HCl", "q": "Draw the Lewis structure of each molecule. Draw every force between them with a dashed line and name it.", "steps": [{"h": "1 · Lewis structure and bond type", "img": ["hcl_lewis.svg"], "p": ["H and Cl share a single bond. Cl keeps 3 lone pairs. (8 valence electrons)", "<span class=math>ΔEN = 3.0 − 2.1 = 0.9</span> → polar H–Cl bond. <span class=red>Cl is δ−, H is δ+</span>."]}, {"h": "2 · Is the molecule polar?", "img": [], "p": ["Only one bond, so nothing can cancel it. <b>HCl is polar</b>: it has a δ+ end and a δ− end."]}, {"h": "3 · Forces between two HCl", "img": ["hcl_pair.svg"], "p": ["The δ+ end of one HCl is attracted to the δ− end of the next: <b>dipole–dipole</b>. No hydrogen bond: the H is on Cl, not N, O or F.", "London is there too. Strongest force: dipole–dipole."], "forces": [1, 1, 0]}], "tr": {"q": "Two H₂S molecules (S in the middle, 2 single bonds to H, 2 lone pairs on S). Which forces act between them?", "img": "", "ans": [1, 1, 0], "why": "S–H: 2.5 − 2.1 = 0.4 → polar. H₂S is bent — lone pairs make it lopsided, so it is <b>polar</b>. Forces: <b>London dispersion + dipole–dipole</b> (strongest: dipole–dipole).", "aimg": ["h2s_3d.svg", "h2s_pair.svg"]}}, "nh3": {"n": 2, "title": "NH₃ and NH₃", "q": "Draw the Lewis structure of each molecule. Draw every force between them with a dashed line and name it.", "steps": [{"h": "1 · Lewis structure and bond type", "img": ["nh3_lewis.svg"], "p": ["N in the middle, 3 single bonds to H, <b>1 lone pair on N</b>. (8 valence electrons)", "<span class=math>ΔEN = 3.0 − 2.1 = 0.9</span> → polar N–H bond. <span class=red>N is δ−, H is δ+</span>."]}, {"h": "2 · Is the molecule polar?", "img": ["nh3_3d.svg"], "p": ["Shape: <b>trigonal pyramidal</b> (107°). The lone pair on N makes the molecule lopsided, so the pulls add up (blue arrow). <b>NH₃ is polar</b>."]}, {"h": "3 · Forces between two NH₃", "img": ["nh3_pair.svg"], "p": ["The δ+ H on N of one NH₃ is attracted to a lone pair on N of the next: <b>hydrogen bond</b> (H bonded to N, O or F).", "Dipole–dipole and London are there too. Strongest force: hydrogen bond."], "forces": [1, 1, 1]}], "tr": {"q": "Two H₂O molecules (O in the middle, 2 single bonds to H, 2 lone pairs on O). Which forces act between them?", "img": "", "ans": [1, 1, 1], "why": "O–H: 3.5 − 2.1 = 1.4 → polar. H₂O is bent — lone pairs make it lopsided, so it is <b>polar</b>. Forces: <b>London dispersion + dipole–dipole + hydrogen bond</b> (strongest: hydrogen bond).", "aimg": ["h2o_3d.svg", "h2o_pair.svg"]}}, "ch4": {"n": 3, "title": "CH₄ and CH₄", "q": "Draw the Lewis structure of each molecule. Draw every force between them with a dashed line and name it.", "steps": [{"h": "1 · Lewis structure and bond type", "img": ["ch4_lewis.svg"], "p": ["C in the middle, 4 single bonds to H, <b>no lone pairs</b>. (8 valence electrons)", "<span class=math>ΔEN = 2.5 − 2.1 = 0.4</span> → polar C–H bond. <span class=red>C is δ−, H is δ+</span> (0.4 counts as polar in our class)."]}, {"h": "2 · Is the molecule polar?", "img": ["ch4_3d.svg"], "p": ["Shape: <b>tetrahedral</b> (109.5°). The identical bonds point evenly around C, so the pulls cancel (no net arrow). <b>CH₄ is nonpolar</b>."]}, {"h": "3 · Forces between two CH₄", "img": ["ch4_pair.svg"], "p": ["No δ+ or δ− ends, so no dipole–dipole, and the H is on C, so no hydrogen bond.", "Only <b>London dispersion</b>: electrons shift for an instant and attract the next molecule."], "forces": [1, 0, 0]}], "tr": {"q": "Two CCl₄ molecules (C in the middle, 4 single bonds to Cl, no lone pairs). Which forces act between them?", "img": "", "ans": [1, 0, 0], "why": "C–Cl: 3.0 − 2.5 = 0.5 → polar. CCl₄ is tetrahedral — symmetric: the pulls cancel, so it is <b>nonpolar</b>. Forces: <b>London dispersion</b> (strongest: London dispersion).", "aimg": ["ccl4_3d.svg", "ccl4_pair.svg"]}}, "aa": {"n": 4, "title": "Glycine and alanine", "q": "Name the intermolecular force shown by each dashed line, A and B.", "steps": [{"h": "1 · Zoom in on the dashed line", "img": ["aa_pair.svg"], "p": ["Each dashed line joins an <b>H on N</b> of one amino acid to the <b>O of a C=O</b> on the other."]}, {"h": "2 · Why the ends attract", "img": [], "p": ["N–H: <span class=math>3.0 − 2.1 = 0.9</span> → <span class=red>H is δ+</span>. C=O: <span class=math>3.5 − 2.5 = 1.0</span> → <span class=red>O is δ−</span> and has lone pairs."]}, {"h": "3 · Name the force", "img": [], "p": ["An H bonded to N, attracted to a lone pair on O: <b>A and B are both hydrogen bonds</b>.", "(Dipole–dipole and London are also present between the molecules.)"], "forces": [1, 1, 1]}], "tr": {"q": "Methanol (CH₃OH) and water. Name the force shown by the dashed line.", "img": "meoh_q.svg", "ans": [0, 0, 1], "one": 1, "why": "The line joins the H on O of methanol to a lone pair on the O of water. H bonded to O + lone pair on O = <b>hydrogen bond</b>.", "aimg": ["meoh_pair.svg"]}}};
+const META={"title": "Explain this – Intermolecular Forces", "course": "CP Chemistry · Unit 5", "topic": "Unit 5: intermolecular forces"};
 const F=["London dispersion","Dipole–dipole","Hydrogen bond"];
-const ORDER=["hcl","nh3","ch4","aa"];
+const ORDER=Object.keys(P);
 function img(f,w){return `<div class="fig${w?' wide':''}">${f.map(x=>`<img src="figs/${x}" alt=""${/pair|_q/.test(x)?' class="pw"':''}>`).join('')}</div>`}
 function chips(a){return `<div class="chips">${a.map((v,i)=>`<span class="chip ${v?'yes':'no'}">${F[i]}</span>`).join('')}</div>`}
 function ask(k,qq){const d=P[k];
- const t=`I'm a CP Chemistry student (Unit 5: intermolecular forces). I just went through my teacher's worked answer for this problem: ${d.title}: ${d.q.replace(/<[^>]+>/g,'')} Teacher's answer: ${d.steps.map(x=>x.p.join(' ')).join(' ').replace(/<[^>]+>/g,'')} Answer my question below in plain text, under 80 words, no images or tables, using these class rules: ΔEN 0.0–0.3 nonpolar, 0.4–1.7 polar, 1.8+ ionic; C–H (0.4) counts as polar; a symmetric molecule with no lone pairs on the central atom is nonpolar; hydrogen bonding only when H is bonded to N, O or F; every molecule has London dispersion. My question: ${qq}`;
+ const t=`I'm a ${META.course} student (${META.topic}). I just went through my teacher's worked answer for this problem: ${d.title}: ${d.q.replace(/<[^>]+>/g,'')} Teacher's answer: ${d.steps.map(x=>x.p.join(' ')).join(' ').replace(/<[^>]+>/g,'')} Answer my question below in plain text, under 80 words, no images or tables, using these class rules: ΔEN 0.0–0.3 nonpolar, 0.4–1.7 polar, 1.8+ ionic; C–H (0.4) counts as polar; a symmetric molecule with no lone pairs on the central atom is nonpolar; hydrogen bonding only when H is bonded to N, O or F; every molecule has London dispersion. My question: ${qq}`;
  return 'https://chatgpt.com/?q='+encodeURIComponent(t)}
 function show(){
- let k=location.hash.slice(1);if(!P[k])k='hcl';const d=P[k];
- let h=`<div class="top">CP Chemistry · Unit 5 · Practice ${d.n} of 4</div><h1>${d.n}. ${d.title}</h1><p class="q">${d.q}</p>`;
+ let k=location.hash.slice(1);if(!P[k])k=ORDER[0];const d=P[k];
+ let h=`<div class="top">${META.course} · Practice ${d.n} of ${ORDER.length}</div><h1>${d.n}. ${d.title}</h1><p class="q">${d.q}</p>`;
  d.steps.forEach(s=>{h+=`<section class="step"><h2>${s.h}</h2>${s.img.length?img(s.img,s.wide):''}${s.p.map(x=>`<p>${x}</p>`).join('')}${s.forces?chips(s.forces):''}</section>`});
  const t=d.tr;
  h+=`<section class="step try"><h2>Try one</h2><p>${t.q}</p>${t.img?img([t.img],1):''}<p style="font-size:14px;color:#555">${t.one?'Pick one.':'Pick every force that acts.'}</p>

@@ -1,15 +1,16 @@
 # Keep student information out of this repo
-*.csv
-*.xlsx
-*.xls
-*.pdf
-*.docx
-*.doc
-*.heic
-*.HEIC
-*.zip
 **/Student Work/**
-**/student-work/**
 **/grades/**
 **/scans/**
+**/student-work/**
+*.HEIC
+*.csv
+*.doc
+*.docx
+*.heic
+*.pdf
+*.xls
+*.xlsx
+*.zip
 .DS_Store
+__pycache__/

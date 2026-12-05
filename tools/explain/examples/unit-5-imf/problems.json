@@ -1,0 +1,88 @@
+{
+ "slug": "explain-unit-5-imf",
+ "meta": {
+  "title": "Explain this – Intermolecular Forces",
+  "course": "CP Chemistry · Unit 5",
+  "topic": "Unit 5: intermolecular forces"
+ },
+ "slides": {
+  "deck": "1WFId2Lwa1DSIYNcyOAsMMlq8lAOjd_U1mpEV7Lsbi3k",
+  "buttons": {
+   "s3prac2": "hcl",
+   "s3prac3": "nh3",
+   "s3prac5": "ch4",
+   "s3prac4": "aa"
+  }
+ },
+ "problems": [
+  {
+   "id": "hcl",
+   "kind": "imf",
+   "formula": "HCl",
+   "try": "H2S"
+  },
+  {
+   "id": "nh3",
+   "kind": "imf",
+   "formula": "NH3",
+   "try": "H2O"
+  },
+  {
+   "id": "ch4",
+   "kind": "imf",
+   "formula": "CH4",
+   "try": "CCl4"
+  },
+  {
+   "id": "aa",
+   "kind": "custom",
+   "title": "Glycine and alanine",
+   "q": "Name the intermolecular force shown by each dashed line, A and B.",
+   "steps": [
+    {
+     "h": "1 · Zoom in on the dashed line",
+     "img": [
+      "aa_pair.svg"
+     ],
+     "p": [
+      "Each dashed line joins an <b>H on N</b> of one amino acid to the <b>O of a C=O</b> on the other."
+     ]
+    },
+    {
+     "h": "2 · Why the ends attract",
+     "img": [],
+     "p": [
+      "N–H: <span class=math>3.0 − 2.1 = 0.9</span> → <span class=red>H is δ+</span>. C=O: <span class=math>3.5 − 2.5 = 1.0</span> → <span class=red>O is δ−</span> and has lone pairs."
+     ]
+    },
+    {
+     "h": "3 · Name the force",
+     "img": [],
+     "p": [
+      "An H bonded to N, attracted to a lone pair on O: <b>A and B are both hydrogen bonds</b>.",
+      "(Dipole–dipole and London are also present between the molecules.)"
+     ],
+     "forces": [
+      1,
+      1,
+      1
+     ]
+    }
+   ],
+   "try": {
+    "q": "Methanol (CH₃OH) and water. Name the force shown by the dashed line.",
+    "img": "meoh_q.svg",
+    "ans": [
+     0,
+     0,
+     1
+    ],
+    "one": 1,
+    "why": "The line joins the H on O of methanol to a lone pair on the O of water. H bonded to O + lone pair on O = <b>hydrogen bond</b>.",
+    "aimg": [
+     "meoh_pair.svg"
+    ]
+   }
+  }
+ ]
+}
