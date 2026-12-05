@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chemistry Final Review – Quiz Board</title>
+<style>
+:root{--blue:#060ce9;--blue2:#0a12ff;--deep:#02057a;--gold:#ffcc00;--ok:#22c55e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:#fff;font-family:"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer}
+.screen{position:fixed;inset:0;display:none}
+.screen.on{display:flex}
+.val{font-family:Impact,"Arial Black",sans-serif;font-weight:900}
+
+/* start */
+#start{flex-direction:column;align-items:center;justify-content:center;gap:2.6vh;background:radial-gradient(ellipse at center,#1a22ff 0%,var(--blue) 45%,var(--deep) 100%)}
+.logo{font-family:Impact,"Arial Black",sans-serif;font-weight:900;font-size:9vh;letter-spacing:.04em;text-shadow:.6vh .6vh 0 #000;text-align:center;line-height:1}
+.logo small{display:block;font-family:Georgia,serif;font-size:3.2vh;font-weight:bold;color:var(--gold);letter-spacing:.12em;margin-top:2vh;text-shadow:.3vh .3vh 0 #000}
+.pick{font-size:2.4vh;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
+.pick-row{display:flex;gap:1.2vw}
+.pick-row button{font-family:Impact,"Arial Black",sans-serif;font-weight:900;font-size:4.6vh;color:var(--gold);background:var(--blue);border:.5vh solid #fff;min-width:9vh;height:9vh;padding:0 1.2vw;text-shadow:.4vh .4vh 0 #000;box-shadow:0 0 0 .4vh #000}
+.pick-row button.sel{background:var(--gold);color:var(--blue);text-shadow:none}
+.go{font-size:3vh;font-weight:bold;background:#fff;color:var(--blue);border:none;padding:1.4vh 4vw;border-radius:.8vh;margin-top:1vh}
+.resume{background:none;border:none;color:#fff;text-decoration:underline;font-size:2.1vh}
+.note{font-size:1.8vh;color:#c8ccff;max-width:70vw;text-align:center}
+
+/* board */
+#game{flex-direction:column}
+#board{flex:1;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1.25fr repeat(5,1fr);gap:.7vh;background:#000;padding:.7vh}
+.cat,.cell{background:var(--blue);display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:inset 0 0 2vh rgba(0,0,0,.35)}
+.cat{flex-direction:column;padding:0 .6vw;border-bottom:.6vh solid #000}
+.cat b{font-family:Georgia,serif;font-weight:bold;text-transform:uppercase;font-size:2.7vh;line-height:1.12;text-shadow:.35vh .35vh 0 #000}
+.cat span{font-size:1.5vh;letter-spacing:.15em;color:#c8ccff;margin-top:.6vh;text-transform:uppercase}
+.cell{font-size:7vh;color:var(--gold);text-shadow:.45vh .45vh 0 #000;cursor:pointer;user-select:none;transition:background .12s}
+.cell:hover{background:var(--blue2)}
+.cell.used{color:transparent;text-shadow:none;cursor:default}
+.cell.used:hover{background:var(--blue)}
+
+/* podiums */
+#bar{display:flex;gap:.7vh;background:#000;padding:0 .7vh .7vh}
+.pod{flex:1;background:linear-gradient(#4a3a12,#2a1f05);border:.35vh solid #8a6d1d;display:flex;flex-direction:column;align-items:center;padding:.5vh .4vw;min-width:0}
+.pod .sc{width:100%;background:var(--blue);font-size:4.2vh;text-align:center;text-shadow:.3vh .3vh 0 #000;padding:.2vh 0}
+.pod .sc.neg{color:#ff6b6b}
+.pod .nm{font-family:"Brush Script MT","Segoe Script",cursive;font-size:3vh;margin:.3vh 0;outline:none;min-width:60%;text-align:center;white-space:nowrap;overflow:hidden}
+.pod .adj{display:flex;gap:.4vw}
+.pod .adj button{background:#000;color:#ddd;border:1px solid #666;font-size:1.5vh;padding:.1vh .6vw;border-radius:.4vh}
+#tools{display:flex;flex-direction:column;justify-content:center;gap:.6vh;padding:0 .3vw}
+#tools button{background:#111;color:#ccc;border:1px solid #555;font-size:1.6vh;padding:.6vh .8vw;white-space:nowrap}
+#tools button.final{background:var(--gold);color:#000;font-weight:bold;border-color:var(--gold)}
+
+/* clue */
+#clue{flex-direction:column;background:var(--blue);z-index:5}
+#clue .head{display:flex;justify-content:space-between;align-items:center;padding:1.6vh 2.5vw 0;font-size:2.3vh;letter-spacing:.12em;text-transform:uppercase;color:#c8ccff}
+.clock{display:flex;align-items:center;gap:.8vw;text-transform:none;letter-spacing:0}
+.clock .tm{font-family:Impact,"Arial Black",sans-serif;font-weight:900;font-size:5vh;color:#fff;text-shadow:.3vh .3vh 0 #000;min-width:12vh;text-align:right}
+.clock .tm.low{color:var(--gold)}
+.clock .tm.done{color:#ff6b6b;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.clock button{background:rgba(0,0,0,.4);color:#fff;border:1px solid #9aa0ff;font-size:1.7vh;padding:.5vh .7vw;border-radius:.5vh}
+#clue .body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.5vh;padding:1vh 6vw;min-height:0}
+#clue .txt{text-align:center;font-family:Georgia,serif;font-weight:bold;line-height:1.25;text-shadow:.45vh .45vh 0 #000}
+#clue .fig{background:#fff;border-radius:1vh;padding:1.2vh;max-width:76vw;display:none}
+#clue .fig img{display:block;height:40vh;width:auto;max-width:74vw;object-fit:contain}
+#clue .ans{min-height:9vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 5vw;text-align:center}
+#clue .ans b{font-family:Georgia,serif;font-size:4.6vh;color:var(--gold);text-shadow:.4vh .4vh 0 #000}
+#clue .ans i{font-style:normal;font-size:2.5vh;color:#e6e8ff;margin-top:.6vh}
+#clue .dd{display:none;font-size:2.2vh;font-weight:bold;color:#000;background:var(--gold);padding:.6vh 1.2vw;border-radius:.6vh;margin:0 auto}
+#clue .ctrl{display:flex;flex-wrap:wrap;gap:1vh .8vw;justify-content:center;align-items:center;padding:1.6vh 2vw 2.6vh}
+#clue .ctrl .lbl{font-size:2vh;color:#c8ccff;margin-right:.5vw}
+#clue .ctrl button{background:rgba(0,0,0,.45);color:#fff;border:.25vh solid #fff;font-size:2.2vh;padding:1vh 1.4vw;border-radius:.6vh}
+#clue .ctrl button.team.on{background:var(--ok);border-color:var(--ok);color:#000;font-weight:bold}
+#clue .ctrl button.main{background:#fff;color:var(--blue);font-weight:bold}
+#clue .ctrl button.ghost{border-color:#9aa0ff;color:#c8ccff}
+
+/* splash */
+#splash{z-index:6;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,#2b33ff,var(--deep));cursor:pointer}
+#splash .big{font-family:Impact,"Arial Black",sans-serif;font-weight:900;font-size:15vh;line-height:.95;text-align:center;text-shadow:1vh 1vh 0 #000;animation:zoom .7s cubic-bezier(.2,1.4,.4,1)}
+#splash .sub{margin-top:4vh;font-size:2.4vh;letter-spacing:.12em;color:#c8ccff;text-transform:uppercase;text-align:center}
+@keyframes zoom{from{transform:scale(.05) rotate(-200deg);opacity:0}to{transform:none;opacity:1}}
+
+/* wager */
+#wager{z-index:7;align-items:center;justify-content:center;background:rgba(2,5,122,.97);flex-direction:column;gap:2vh}
+#wager h2{font-family:Georgia,serif;text-transform:uppercase;font-size:4vh;margin:0;text-shadow:.3vh .3vh 0 #000}
+#wager .rows{display:grid;grid-template-columns:repeat(2,auto);gap:1.2vh 2vw}
+#wager .row{display:flex;align-items:center;gap:1vw;font-size:2.4vh}
+#wager .row label{min-width:14vw;text-align:right}
+#wager input{font:inherit;font-family:Impact,"Arial Black",sans-serif;width:12vw;padding:.6vh .6vw;background:#000;color:var(--gold);border:.3vh solid var(--gold);text-align:center}
+#wager .note{font-size:1.9vh}
+#wager button{background:#fff;color:var(--blue);border:none;font-weight:bold;font-size:2.4vh;padding:1.2vh 2.4vw;border-radius:.6vh}
+
+/* end */
+#end{z-index:8;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#1a22ff,var(--deep));gap:3vh}
+#end h1{font-family:Impact,"Arial Black",sans-serif;font-weight:900;font-size:10vh;margin:0;color:var(--gold);text-shadow:.7vh .7vh 0 #000;text-align:center}
+#end ol{font-size:3.4vh;font-family:Georgia,serif;font-weight:bold;margin:0}
+#end li{margin:.6vh 0}
+#end button{background:#fff;color:var(--blue);border:none;font-weight:bold;font-size:2.4vh;padding:1.2vh 2.4vw;border-radius:.6vh}
+/* middle area: clue body or answer, plus help-slide panel on the right */
+#clue .mid{flex:1;display:flex;min-height:0}
+#clue .body{flex:1}
+#clue .card{display:none;flex:1;min-width:0;min-height:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.8vh;padding:1vh 2vw;overflow:hidden;--k:1;animation:pop .35s cubic-bezier(.2,1.3,.4,1)}
+#clue.showans .card{display:flex}
+#clue.showans .body,#clue.showans .dd{display:none!important}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.card .kq{font-family:Georgia,"Times New Roman",serif;font-weight:bold;font-size:calc(2.5vh*var(--k));line-height:1.35;color:#d9dcff;text-shadow:.25vh .25vh 0 #000;max-width:62vw}
+.parts{display:table;text-align:left;margin:.4em auto 0}
+.parts div{margin:.15em 0}
+.card .ka{font-family:Georgia,"Times New Roman",serif;font-weight:bold;font-size:calc(5.4vh*var(--k));line-height:1.25;color:var(--gold);text-shadow:.45vh .45vh 0 #000}
+.card .kw div{color:#fff;font-size:calc(3.3vh*var(--k));line-height:1.6;text-shadow:.25vh .25vh 0 #000}
+.card .kw .tx{font-family:Georgia,"Times New Roman",serif}
+.card math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math;font-size:1.05em;color:#fff}
+.card mtext{font-family:"Cambria Math","STIX Two Math",math;font-style:normal}
+.card .kfig:empty{display:none}
+.card .kfig{background:#fff;border-radius:1vh;padding:1vh;box-shadow:0 .6vh 2vh rgba(0,0,0,.4)}
+.card .kfig img{display:block;height:calc(32vh*var(--k));max-width:56vw;object-fit:contain}
+.card .ksrc{font-size:1.6vh;color:#9aa0ff;letter-spacing:.06em}
+#kSide{display:none;width:27vw;flex:none;flex-direction:column;justify-content:flex-end;padding:0 1.6vw 1vh 0}
+#clue.showans #kSide,#clue.hint #kSide{display:flex}
+.kslide{background:rgba(0,0,0,.35);border:.25vh solid #9aa0ff;border-radius:1vh;padding:1vh}
+.kslide .ttl{font-size:1.5vh;color:#c8ccff;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.7vh}
+.kslide img{width:100%;display:block;border-radius:.5vh;background:#fff;cursor:zoom-in}
+.kslide .nav{display:flex;align-items:center;justify-content:space-between;gap:.6vw;margin-top:.8vh;font-size:1.6vh;color:#e6e8ff;text-align:center}
+.kslide .nav button{background:#fff;color:var(--blue);border:none;font-weight:bold;font-size:2.4vh;line-height:1;padding:.5vh 1vw;border-radius:.5vh}
+.kslide .nav button:disabled{opacity:.3;cursor:default}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:20;display:none;align-items:center;justify-content:center;gap:2vw}
+#zoom.on{display:flex}
+#zoom img{max-width:84vw;max-height:88vh;background:#fff;cursor:zoom-out}
+#zoom button{background:#fff;color:var(--blue);border:none;font-weight:bold;font-size:4vh;padding:1vh 1.2vw;border-radius:.6vh}
+#zoom .zc{position:absolute;bottom:2vh;left:0;right:0;text-align:center;color:#ddd;font-size:2vh}
+.snd{background:rgba(0,0,0,.4);color:#fff;border:1px solid #9aa0ff;font-size:1.7vh;padding:.5vh .7vw;border-radius:.5vh}
+.mus{display:flex;align-items:center;gap:1vw;font-size:2vh;color:#c8ccff}
+.mus label{background:#fff;color:var(--blue);font-weight:bold;padding:.8vh 1.4vw;border-radius:.6vh;cursor:pointer}
+.mus input{display:none}
+.help{position:fixed;right:1vw;bottom:.3vh;font-size:1.3vh;color:#8088ff;z-index:9;pointer-events:none}
+</style>
+</head>
+<body>
+
+<section id="start" class="screen on">
+  <div class="logo">CHEMISTRY FINAL REVIEW<small>CP CHEMISTRY · SEMESTER 1 · UNITS 1–6</small></div>
+  <div class="pick">How many teams?</div>
+  <div class="pick-row" id="teamPick"></div>
+  <div class="pick">Timer for each clue</div>
+  <div class="pick-row" id="timePick"></div>
+  <button class="go" id="goBtn">Start game</button>
+  <button class="resume" id="resumeBtn" hidden>Resume the last game</button>
+</section>
+
+<section id="game" class="screen">
+  <div id="board"></div>
+  <div id="bar"></div>
+</section>
+
+<section id="clue" class="screen">
+  <div class="head"><span id="cCat"></span>
+    <span class="clock"><button class="snd" id="sndClue">Sound on</button><button id="tPause">Pause</button><button id="tMore">+1 min</button><button id="tStop">Stop</button><span class="tm" id="tShow">3:00</span></span>
+  </div>
+  <div class="dd" id="cDD"></div>
+  <div class="mid">
+    <div class="body">
+      <div class="txt" id="cTxt"></div>
+      <div class="fig" id="cFig"><img id="cImg" alt=""></div>
+    </div>
+    <div class="card" id="card">
+      <div class="kq" id="kQ"></div>
+      <div class="ka" id="kA"></div>
+      <div class="kw" id="kW"></div>
+      <div class="kfig" id="kFig"></div>
+      <div class="ksrc" id="kSrc"></div>
+    </div>
+    <aside id="kSide"><div class="kslide"><div class="ttl" id="kTtl">Class slides</div><img id="kImg" alt="">
+      <div class="nav"><button id="kPrev">‹</button><span id="kCap"></span><button id="kNext">›</button></div></div></aside>
+  </div>
+  <div class="ans" id="cAns"></div>
+  <div class="ctrl" id="cCtrl"></div>
+</section>
+
+<section id="splash" class="screen"><div class="big" id="sBig"></div><div class="sub" id="sSub"></div></section>
+<section id="wager" class="screen"></section>
+<section id="end" class="screen"></section>
+<div id="zoom"><button id="zPrev">‹</button><img alt=""><button id="zNext">›</button><div class="zc" id="zCap"></div></div>
+<div class="help" id="help">Space: show answer · ← →: slides · Esc: board · M: sound</div>
+
+<script src="bank.js"></script>
+<script>
+const CATS = [
+  {t:"Measurement", u:"Unit 1"}, {t:"Energy & Matter", u:"Unit 2"}, {t:"Atoms & Elements", u:"Unit 3"},
+  {t:"Electrons & Trends", u:"Unit 4"}, {t:"Bonding", u:"Unit 5"}, {t:"Naming & Formulas", u:"Unit 6"}
+];
+const VALUES = [200, 400, 600, 800, 1000];
+const KEY = "chem-s1-quizboard-v4", SEEN = "chem-s1-quizboard-seen-v3", SNDKEY = "chem-s1-quizboard-sound";
+const $ = id => document.getElementById(id);
+const show = (...ids) => document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", ids.includes(s.id)));
+const money = v => (v < 0 ? "−$" : "$") + Math.abs(v).toLocaleString();
+const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }, set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+
+// clue objects from the bank
+const CLUES = BANK.map((b, i) => ({id: i, ...b}));
+
+// ---------- Word-style equations ----------
+const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function supHTML(t){   // plain text with ^{} and _{} → HTML
+  return esc(t).replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>").replace(/_\{([^}]*)\}/g, "<sub>$1</sub>").replace(/&lt;u&gt;(.*?)&lt;\/u&gt;/g, "<u>$1</u>");
+}
+function group(str, i){   // str[i] === "{" → [inner, index after "}"]
+  let d = 0, j = i;
+  for (; j < str.length; j++){ if (str[j] === "{") d++; else if (str[j] === "}" && --d === 0) break; }
+  return [str.slice(i + 1, j), j + 1];
+}
+function mtext(t){
+  const nb = x => esc(x).replace(/^ +| +$/g, m => " ".repeat(m.length));
+  return t.split(/(<u>.*?<\/u>)/).filter(Boolean).map(part => {
+    const u = part.match(/^<u>(.*)<\/u>$/);
+    return u ? `<mtext style="text-decoration:underline">${nb(u[1])}</mtext>` : `<mtext>${nb(part)}</mtext>`;
+  }).join("");
+}
+function parseMath(str){
+  const out = []; let i = 0;
+  while (i < str.length){
+    const ch = str[i];
+    if (ch === " ") { if (str.startsWith("   ", i)) { out.push('<mspace width="1.6em"></mspace>'); while (str[i] === " ") i++; } else i++; continue; }
+    if (ch === '"') { const j = str.indexOf('"', i + 1); out.push(mtext(str.slice(i + 1, j < 0 ? str.length : j))); i = j < 0 ? str.length : j + 1; continue; }
+    if (str.startsWith("\\frac", i) && str[i + 5] === "{") {
+      const [a, k] = group(str, i + 5); const [b, m] = group(str, k);
+      out.push(`<mfrac><mrow>${parseMath(a)}</mrow><mrow>${parseMath(b)}</mrow></mfrac>`); i = m; continue;
+    }
+    if ((ch === "^" || ch === "_") && str[i + 1] === "{") {
+      const [g, k] = group(str, i + 1); const base = out.pop() || "<mrow></mrow>";
+      out.push(`<${ch === "^" ? "msup" : "msub"}>${base}<mrow>${parseMath(g)}</mrow></${ch === "^" ? "msup" : "msub"}>`); i = k; continue;
+    }
+    if (/[0-9]/.test(ch)) { const m = str.slice(i).match(/^[0-9][0-9.,]*/)[0].replace(/,$/, ""); out.push(`<mn>${m}</mn>`); i += m.length; continue; }
+    if (/\p{L}/u.test(ch)) { out.push(`<mi>${esc(ch)}</mi>`); i++; continue; }
+    const prev = out.length ? out[out.length - 1] : "";
+    if ("()[]".includes(ch)) out.push(`<mo lspace="0" rspace="0" stretchy="false">${ch}</mo>`);
+    else if ("+−-".includes(ch) && (!prev || /<mo[^>]*>[(\[=×]<\/mo>$/.test(prev))) out.push(`<mo form="prefix" lspace="0" rspace="0">${ch}</mo>`);
+    else out.push(`<mo>${esc(ch)}</mo>`);
+    i++;
+  }
+  return out.join("");
+}
+function workHTML(line){
+  if (line.startsWith("~")) return `<div class="tx">${supHTML(line.slice(1))}</div>`;
+  return `<div><math display="inline">${parseMath(line)}</math></div>`;
+}
+
+// ---------- sound: the teacher's own music file + two short effects ----------
+const SND = {ctx: null, master: null, on: store.get(SNDKEY) !== false};
+const AUD = new Audio(); AUD.loop = true;
+AUD.src = "music/theme.mp3"; AUD.preload = "auto";
+function musicStart(fromTop){
+  if (!SND.on || !AUD.src) return;
+  if (fromTop) AUD.currentTime = 0;
+  const p = AUD.play(); if (p && p.catch) p.catch(() => {});
+}
+function musicStop(){ try { AUD.pause(); } catch(e) {} }
+function ac(){
+  if (!SND.ctx) { try { SND.ctx = new (window.AudioContext || window.webkitAudioContext)(); SND.master = SND.ctx.createGain(); SND.master.gain.value = .5; SND.master.connect(SND.ctx.destination); } catch(e) { return null; } }
+  if (SND.ctx.state === "suspended") SND.ctx.resume();
+  return SND.ctx;
+}
+function tone(f, t0, dur, type, vol){
+  const c = SND.ctx, o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .012); g.gain.exponentialRampToValueAtTime(.0008, t0 + dur);
+  o.connect(g); g.connect(SND.master); o.start(t0); o.stop(t0 + dur + .05);
+}
+function sfx(kind){
+  if (!SND.on || !ac()) return;
+  const t = SND.ctx.currentTime + .02;
+  if (kind === "dd") { const c = SND.ctx, o = c.createOscillator(), g = c.createGain(); o.type = "sawtooth";
+    o.frequency.setValueAtTime(180, t); o.frequency.exponentialRampToValueAtTime(1400, t + .7); g.gain.setValueAtTime(.08, t); g.gain.linearRampToValueAtTime(0, t + .75);
+    o.connect(g); g.connect(SND.master); o.start(t); o.stop(t + .8); }
+  if (kind === "time") { tone(98, t, 1.1, "square", .09); tone(104, t, 1.1, "square", .09); }
+}
+function setSound(on){
+  SND.on = on; store.set(SNDKEY, on);
+  document.querySelectorAll(".snd").forEach(b => b.textContent = on ? "Sound on" : "Sound off");
+  if (!on) musicStop(); else if (tRun && tLeft > 0) musicStart(false);
+}
+
+let S = null;          // game state
+let setup = {teams: 4, mins: 3};
+const save = () => store.set(KEY, S);
+
+// ---------- start screen ----------
+function pickRow(el, opts, key, fmt){
+  el.innerHTML = "";
+  opts.forEach(v => { const b = document.createElement("button"); b.textContent = fmt(v); if (setup[key] === v) b.className = "sel";
+    b.onclick = () => { setup[key] = v; pickRow(el, opts, key, fmt); }; el.appendChild(b); });
+}
+function initStart(){
+  pickRow($("teamPick"), [2,3,4,5,6,7,8], "teams", v => v);
+  pickRow($("timePick"), [1,2,3,4,5], "mins", v => v + " min");
+  $("goBtn").onclick = newGame;
+  const old = store.get(KEY);
+  $("resumeBtn").hidden = !(old && old.grid);
+  $("resumeBtn").onclick = () => { S = old; drawBoard(); show("game"); };
+}
+
+// ---------- new game: draw a board from the bank ----------
+function newGame(){
+  let seen = new Set(store.get(SEEN) || []);
+  const grid = CATS.map((c, ci) => VALUES.map((v, r) => {
+    let pool = CLUES.filter(q => q.u === ci + 1 && q.t === r + 1);
+    let fresh = pool.filter(q => !seen.has(q.id));
+    if (!fresh.length) { pool.forEach(q => seen.delete(q.id)); fresh = pool; }   // whole tier used up: start over
+    const pickQ = fresh[Math.floor(Math.random() * fresh.length)];
+    seen.add(pickQ.id);
+    return {id: pickQ.id, used: 0};
+  }));
+  store.set(SEEN, [...seen]);
+  const dd = new Set();
+  while (dd.size < 2) dd.add(Math.floor(Math.random() * 6) + "-" + (2 + Math.floor(Math.random() * 3)));
+  const fin = FINALS[Math.floor(Math.random() * FINALS.length)];
+  S = {teams: Array.from({length: setup.teams}, (_, i) => ({n: "Team " + (i + 1), s: 0})), grid, dd: [...dd], mins: setup.mins, final: fin, wagers: null};
+  save(); drawBoard(); show("game");
+}
+
+// ---------- board ----------
+function drawBoard(){
+  const b = $("board"); b.innerHTML = "";
+  CATS.forEach(c => { const d = document.createElement("div"); d.className = "cat"; d.innerHTML = `<b>${c.t}</b><span>${c.u}</span>`; b.appendChild(d); });
+  for (let r = 0; r < 5; r++) CATS.forEach((c, ci) => {
+    const cell = S.grid[ci][r], d = document.createElement("div");
+    d.className = "cell val" + (cell.used ? " used" : ""); d.textContent = "$" + VALUES[r];
+    if (!cell.used) d.onclick = () => openClue(ci, r);
+    b.appendChild(d);
+  });
+  drawBar();
+}
+function drawBar(){
+  const bar = $("bar"); bar.innerHTML = "";
+  S.teams.forEach((t, i) => {
+    const p = document.createElement("div"); p.className = "pod";
+    p.innerHTML = `<div class="sc val ${t.s < 0 ? "neg" : ""}">${money(t.s)}</div><div class="nm" contenteditable spellcheck="false"></div>
+      <div class="adj"><button data-d="-100">−100</button><button data-d="100">+100</button></div>`;
+    const nm = p.querySelector(".nm"); nm.textContent = t.n;
+    nm.onblur = () => { t.n = nm.textContent.trim() || ("Team " + (i + 1)); save(); };
+    nm.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); nm.blur(); } };
+    p.querySelectorAll(".adj button").forEach(btn => btn.onclick = () => { t.s += +btn.dataset.d; save(); drawBar(); });
+    bar.appendChild(p);
+  });
+  const tools = document.createElement("div"); tools.id = "tools";
+  tools.innerHTML = `<button class="final" id="goFinal">Final round</button><button id="newBoard">New game</button><button class="snd" id="sndBoard"></button>`;
+  bar.appendChild(tools);
+  $("goFinal").onclick = startFinal;
+  $("newBoard").onclick = () => { initStart(); show("start"); };
+  $("sndBoard").textContent = SND.on ? "Sound on" : "Sound off"; $("sndBoard").onclick = () => setSound(!SND.on);
+}
+
+// ---------- timer ----------
+let tLeft = 0, tRun = false, tLast = 0, tRAF = 0;
+function timerStart(sec){ tLeft = sec; tRun = true; tLast = performance.now(); $("tPause").textContent = "Pause"; tick(); musicStart(true); }
+function timerStop(){ tRun = false; cancelAnimationFrame(tRAF); musicStop(); }
+function tick(){
+  cancelAnimationFrame(tRAF);
+  const now = performance.now();
+  if (tRun) { tLeft -= (now - tLast) / 1000; tLast = now; }
+  if (tLeft < 0) tLeft = 0;
+  const s = Math.ceil(tLeft), el = $("tShow");
+  el.textContent = tLeft <= 0 ? "TIME" : Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  el.className = "tm" + (tLeft <= 0 ? " done" : tLeft <= 30 ? " low" : "");
+  if (tRun && tLeft > 0) tRAF = requestAnimationFrame(tick);
+  else if (tRun && tLeft <= 0) { tRun = false; musicStop(); sfx("time"); }
+}
+$("tPause").onclick = () => { if (tLeft <= 0) return; tRun = !tRun; tLast = performance.now(); $("tPause").textContent = tRun ? "Pause" : "Resume"; tRun ? musicStart(false) : musicStop(); tick(); };
+$("tMore").onclick = () => { tLeft = Math.max(tLeft, 0) + 60; if (!tRun) { tRun = true; tLast = performance.now(); $("tPause").textContent = "Pause"; musicStart(false); } tick(); };
+$("tStop").onclick = () => { tRun = false; musicStop(); tick(); };
+$("sndClue").onclick = () => setSound(!SND.on);
+
+// ---------- clue flow ----------
+let cur = null;
+function fitText(txt, hasImg){
+  const n = txt.length;
+  const vh = hasImg ? (n < 60 ? 5 : n < 120 ? 4.2 : 3.6) : (n < 60 ? 7 : n < 120 ? 5.8 : n < 200 ? 4.8 : 4);
+  $("cTxt").style.fontSize = vh + "vh";
+}
+function openClue(ci, r){
+  const cell = S.grid[ci][r], c = CLUES[cell.id];
+  cur = {ci, r, c, val: VALUES[r], dd: S.dd.includes(ci + "-" + r)};
+  if (cur.dd) { sfx("dd"); splash("DAILY<br>DOUBLE", money(cur.val * 2) + " for each correct team", showClue); }
+  else showClue();
+}
+function splash(big, sub, next){
+  $("sBig").innerHTML = big; $("sSub").textContent = sub; show("game", "splash");
+  const el = $("sBig"); el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
+  $("splash").onclick = () => { $("splash").onclick = null; next(); };
+}
+const LET = "abcdefgh";
+function qHTML(c){   // stem + labeled parts
+  let h = supHTML(c.q);
+  if (c.p && c.p.length) h += `<div class="parts">${c.p.map((t, i) => `<div>(${LET[i]}) ${supHTML(t)}</div>`).join("")}</div>`;
+  return h;
+}
+function aHTML(c){
+  if (Array.isArray(c.a)) return `<div class="parts">${c.a.map((t, i) => `<div>(${LET[i]}) ${supHTML(t)}</div>`).join("")}</div>`;
+  return supHTML(c.a);
+}
+function fillClue(catText, c){
+  $("cCat").textContent = catText;
+  $("cTxt").innerHTML = qHTML(c);
+  fitText(c.q + (c.p || []).join(" ") + " ".repeat(14 * (c.p || []).length), !!c.img);
+  if (c.img) { $("cImg").src = c.img; $("cFig").style.display = "block"; } else { $("cFig").style.display = "none"; $("cImg").removeAttribute("src"); }
+  $("cAns").innerHTML = ""; $("clue").classList.remove("showans", "hint");
+  setSlides(c.sl || []);
+}
+function showClue(){
+  const cat = CATS[cur.ci];
+  fillClue(`${cat.t} · ${cat.u} · ${money(cur.val)}`, cur.c);
+  $("cDD").style.display = cur.dd ? "block" : "none";
+  $("cDD").textContent = cur.dd ? "Daily Double · " + money(cur.val * 2) : "";
+  setCtrl([["Show answer", reveal, "main"], [`Help slides (${(cur.c.sl || []).length})`, toggleHint, "ghost"], ["Back to board", closeClue, "ghost"]]);
+  timerStart(S.mins * 60);
+  show("clue");
+}
+const DECK = {u1s1: "Unit 1 slides, part 1", u1s2: "Unit 1 slides, part 2", u1s3: "Unit 1 slides, part 3", u2: "Unit 2 slides",
+  u3s1: "Unit 3 slides, part 1", u3s2: "Unit 3 slides, part 2", u3s3: "Unit 3 slides, part 3", u4s1: "Unit 4 slides, part 1",
+  u4s2: "Unit 4 slides, part 2", u4s3: "Unit 4 slides, part 3", u5s1: "Unit 5 slides, part 1", u5s2: "Unit 5 slides, part 2",
+  u5s3: "Unit 5 slides, part 3", u6: "Unit 6 slides"};
+function fitCard(){
+  const k = $("card"); let v = 1; k.style.setProperty("--k", v);
+  while (k.scrollHeight > k.clientHeight + 2 && v > .42) { v -= .05; k.style.setProperty("--k", v.toFixed(2)); }
+}
+// help slides: every class slide that helps, in class order
+let SL = [], SLi = 0;
+function slideLabel(id){ const [deck, n] = id.split("-"); return (DECK[deck] || "Class slides") + " · slide " + (+n); }
+function setSlides(list){ SL = list; SLi = 0; drawSlide(); }
+function drawSlide(){
+  if (!SL.length) { $("kSide").style.visibility = "hidden"; return; }
+  $("kSide").style.visibility = "visible";
+  const id = SL[SLi];
+  $("kImg").src = "slides/" + id + ".jpg";
+  $("kTtl").textContent = `Class slides · ${SLi + 1} of ${SL.length}`;
+  $("kCap").textContent = slideLabel(id);
+  $("kPrev").disabled = SLi === 0; $("kNext").disabled = SLi === SL.length - 1;
+  if ($("zoom").classList.contains("on")) zoomDraw();
+}
+function stepSlide(d){ if (!SL.length) return; SLi = Math.min(Math.max(SLi + d, 0), SL.length - 1); drawSlide(); }
+function zoomDraw(){ const z = $("zoom"); z.querySelector("img").src = "slides/" + SL[SLi] + ".jpg"; $("zCap").textContent = `${slideLabel(SL[SLi])} · ${SLi + 1} of ${SL.length}`; }
+$("kPrev").onclick = () => stepSlide(-1); $("kNext").onclick = () => stepSlide(1);
+$("kImg").onclick = () => { zoomDraw(); $("zoom").classList.add("on"); };
+$("zPrev").onclick = e => { e.stopPropagation(); stepSlide(-1); };
+$("zNext").onclick = e => { e.stopPropagation(); stepSlide(1); };
+$("zoom").onclick = () => $("zoom").classList.remove("on");
+function toggleHint(){ $("clue").classList.toggle("hint"); }
+function showCard(q, c){   // c = {q, p, a, w, img, ai, sl, src}
+  $("kQ").innerHTML = qHTML(c);
+  $("kA").innerHTML = aHTML(c);
+  $("kW").innerHTML = (c.w || []).map(workHTML).join("");
+  const fig = c.ai || c.img;
+  $("kFig").innerHTML = fig ? `<img src="${fig}" alt="">` : "";
+  $("kSrc").textContent = c.src || "";
+  $("clue").classList.remove("hint"); $("clue").classList.add("showans");
+  fitCard();
+  $("card").querySelectorAll("img").forEach(im => { if (!im.complete) im.onload = fitCard; });
+}
+window.addEventListener("resize", () => { if ($("clue").classList.contains("showans")) fitCard(); });
+function reveal(){
+  timerStop();
+  showCard(cur.c.q, cur.c);
+  const pts = cur.dd ? cur.val * 2 : cur.val;
+  const picked = new Set();
+  const c = $("cCtrl"); c.innerHTML = "";
+  const lbl = document.createElement("span"); lbl.className = "lbl"; lbl.textContent = "Correct teams:"; c.appendChild(lbl);
+  const go = document.createElement("button"); go.className = "main"; go.textContent = "Back to board";
+  S.teams.forEach((t, i) => {
+    const b = document.createElement("button"); b.className = "team"; b.textContent = t.n;
+    b.onclick = () => { picked.has(i) ? picked.delete(i) : picked.add(i); b.classList.toggle("on");
+      go.textContent = picked.size ? `Award ${money(pts)} to ${picked.size} team${picked.size > 1 ? "s" : ""}` : "Back to board"; };
+    c.appendChild(b);
+  });
+  go.onclick = () => { picked.forEach(i => S.teams[i].s += pts); closeClue(); };
+  c.appendChild(go);
+}
+function closeClue(){
+  timerStop();
+  if (cur) { S.grid[cur.ci][cur.r].used = 1; save(); }
+  cur = null; $("clue").classList.remove("showans", "hint"); $("zoom").classList.remove("on"); drawBoard(); show("game");
+}
+function setCtrl(list){
+  const c = $("cCtrl"); c.innerHTML = "";
+  list.forEach(([label, fn, cls]) => { const b = document.createElement("button"); b.textContent = label; b.onclick = fn; if (cls) b.className = cls; c.appendChild(b); });
+}
+
+// ---------- final round ----------
+function startFinal(){ sfx("dd"); splash("FINAL<br>ROUND", S.final.cat, finalWagers); }
+function finalWagers(){
+  const w = $("wager");
+  w.innerHTML = `<h2></h2><div class="note">Wager $0 up to each team's score.</div>
+    <div class="rows" id="wRows"></div><button id="fGo">Show the final clue</button>`;
+  w.querySelector("h2").textContent = "Final round · " + S.final.cat;
+  S.teams.forEach((t, i) => {
+    const row = document.createElement("div"); row.className = "row";
+    row.innerHTML = `<label></label><input type="number" min="0" step="100" value="0">`;
+    row.querySelector("label").textContent = `${t.n} (${money(t.s)})`;
+    const inp = row.querySelector("input"); inp.dataset.i = i; if (t.s <= 0) inp.disabled = true;
+    $("wRows").appendChild(row);
+  });
+  show("game", "wager");
+  $("fGo").onclick = () => {
+    S.wagers = S.teams.map(() => 0);
+    w.querySelectorAll("input").forEach(inp => { const i = +inp.dataset.i, t = S.teams[i]; S.wagers[i] = Math.min(Math.max(Math.round(+inp.value || 0), 0), Math.max(t.s, 0)); });
+    save(); finalClue();
+  };
+}
+function finalClue(){
+  cur = null;
+  fillClue("Final round · " + S.final.cat, S.final);
+  $("cDD").style.display = "none";
+  setCtrl([["Show answer", finalReveal, "main"], [`Help slides (${(S.final.sl || []).length})`, toggleHint, "ghost"]]);
+  timerStart(S.mins * 60); show("clue");
+}
+function finalReveal(){
+  timerStop(); showCard(S.final.q, S.final);
+  const right = new Set();
+  const c = $("cCtrl"); c.innerHTML = "";
+  const lbl = document.createElement("span"); lbl.className = "lbl"; lbl.textContent = "Correct teams (others lose their wager):"; c.appendChild(lbl);
+  S.teams.forEach((t, i) => {
+    const b = document.createElement("button"); b.className = "team"; b.textContent = `${t.n} (${money(S.wagers[i])})`;
+    b.onclick = () => { right.has(i) ? right.delete(i) : right.add(i); b.classList.toggle("on"); };
+    c.appendChild(b);
+  });
+  const go = document.createElement("button"); go.className = "main"; go.textContent = "Final scores";
+  go.onclick = () => { S.teams.forEach((t, i) => t.s += right.has(i) ? S.wagers[i] : -S.wagers[i]); save(); endGame(); };
+  c.appendChild(go);
+}
+function endGame(){
+  timerStop();
+  const order = S.teams.slice().sort((a, b) => b.s - a.s);
+  const top = order.filter(t => t.s === order[0].s).map(t => t.n);
+  const e = $("end"); e.innerHTML = `<h1></h1><ol></ol><button id="again">Back to the start</button>`;
+  e.querySelector("h1").textContent = (top.length > 1 ? top.join(" & ") + " TIE!" : top[0] + " WINS!").toUpperCase();
+  order.forEach(t => { const li = document.createElement("li"); li.textContent = `${t.n} — ${money(t.s)}`; e.querySelector("ol").appendChild(li); });
+  show("end"); $("again").onclick = () => { initStart(); show("start"); };
+}
+
+// ---------- keys ----------
+document.addEventListener("keydown", e => {
+  if (e.target.isContentEditable || e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  if (e.key === "m" || e.key === "M") { setSound(!SND.on); return; }
+  if (e.key === "Escape" && $("zoom").classList.contains("on")) { $("zoom").classList.remove("on"); return; }
+  if (!$("clue").classList.contains("on")) return;
+  if (e.key === "ArrowLeft") { stepSlide(-1); return; }
+  if (e.key === "ArrowRight") { stepSlide(1); return; }
+  if (e.code === "Space") { e.preventDefault(); const m = $("cCtrl").querySelector("button.main"); if (m && m.textContent === "Show answer") m.click(); }
+  if (e.key === "Escape" && cur) closeClue();
+});
+setSound(SND.on);
+initStart();
+</script>
+</body>
+</html>

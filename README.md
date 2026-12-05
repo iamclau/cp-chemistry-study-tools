@@ -9,6 +9,7 @@ Online test-prep tools for my high school CP Chemistry class. Students choose th
 | Tool | Covers | Topics | Questions | Link |
 |---|---|---|---|---|
 | Semester 1 Final | Units 1–6, grouped by unit | 44 | 220 | [Open](https://iamclau.github.io/cp-chemistry-study-tools/semester-1-final/) |
+| Final Review Game | Quiz-show board for class review (teams on whiteboards) | 6 categories | 265 clues | [Open](https://iamclau.github.io/cp-chemistry-study-tools/final-review-game/) |
 
 The Semester 1 Final tool is grouped by unit, one color per unit:
 
