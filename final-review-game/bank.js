@@ -540,3 +540,20 @@ FINALS.push(
  {cat: "Formulas", q: "Write the formula for each compound:", p: ["iron(III) sulfate", "dinitrogen pentoxide", "ammonium phosphate"],
   a: ["Fe_{2}(SO_{4})_{3}", "N_{2}O_{5}", "(NH_{4})_{3}PO_{4}"], w: ["2(+3) + 3(−2) = 0   3(+1) + (−3) = 0"], sl: helpSlides(["N_poly", "N_varcharge", "N_molecular"])}
 );
+
+// ================= UNIT 4: DRAW THE ORBITALS (Ian, 12/5) =================
+function O(t, q, p, a, w, ai, img){ C(4, t, q, a, w, img || "", "", SG4); const b = BANK[BANK.length - 1]; b.p = p; b.ai = ai.length ? ai.map(f => "afigs/" + f + ".svg") : ""; b.h = true;
+  b.sl = helpSlides(["Q_shapes", "Q_config", "Q_orbdiag"]); }
+O(3, "Lithium (Li):", ["Write the electron configuration.", "Draw every occupied orbital and label it."], ["1s^{2} 2s^{1}", "See drawing"], ["2 + 1 = 3 \" e\"^{−}"], ["orb_li"]);
+O(3, "On one set of x, y, z axes for each:", ["Sketch the three 2p orbitals and label them.", "Give n and l for the 2p sublevel."], ["See drawing", "n = 2, l = 1"], ["~p sublevel: l = 1, three orbitals (m_l = −1, 0, +1), one along each axis."], ["orb_2p"]);
+O(3, "Draw the 1s, 2s and 3s orbitals side by side.", ["What shape are they?", "What changes as n increases?"], ["Sphere", "They get larger (electron farther from the nucleus)"], ["~Higher n = higher energy level = bigger orbital (with nodes inside)."], ["orb_ns"]);
+O(4, "Sodium (Na):", ["Write the electron configuration.", "Draw every occupied orbital and label it."], ["1s^{2} 2s^{2} 2p^{6} 3s^{1}", "See drawing"], ["2 + 2 + 6 + 1 = 11 \" e\"^{−}", "~1s, 2s, three 2p (x, y, z), 3s"], ["orb_na"]);
+O(4, "Carbon (C):", ["Write the electron configuration.", "Draw every occupied orbital, label it and show its electrons."], ["1s^{2} 2s^{2} 2p^{2}", "See drawing"], ["2 + 2 + 2 = 6 \" e\"^{−}", "~Hund's rule: the two 2p electrons go in separate orbitals."], ["orb_c"]);
+O(4, "Nitrogen (N):", ["Write the electron configuration.", "Draw every occupied orbital, label it and show its electrons.", "How many unpaired electrons?"], ["1s^{2} 2s^{2} 2p^{3}", "See drawing", "3"], ["2 + 2 + 3 = 7 \" e\"^{−}"], ["orb_n"]);
+O(4, "Oxygen (O):", ["Write the electron configuration.", "Draw every occupied orbital, label it and show its electrons.", "How many unpaired electrons?"], ["1s^{2} 2s^{2} 2p^{4}", "See drawing", "2"], ["2 + 2 + 4 = 8 \" e\"^{−}"], ["orb_o"]);
+O(4, "The drawing shows every occupied orbital of a neutral atom in its ground state. Each dot is one electron.", ["Label each orbital.", "Which element is it?"], ["1s, 2s, 2pₓ, 2p_{y}, 2p_{z}", "Oxygen"], ["2 + 2 + 2 + 1 + 1 = 8 \" e\"^{−} → \"O\""], ["orb_o"], "afigs/orbq_o.svg");
+O(5, "Magnesium (Mg):", ["Write the electron configuration.", "Draw every occupied orbital and label it."], ["1s^{2} 2s^{2} 2p^{6} 3s^{2}", "See drawing"], ["2 + 2 + 6 + 2 = 12 \" e\"^{−}"], ["orb_mg"]);
+O(5, "Silicon (Si):", ["Write the electron configuration.", "Draw every occupied orbital, label it and show its electrons.", "How many unpaired electrons?"], ["1s^{2} 2s^{2} 2p^{6} 3s^{2} 3p^{2}", "See drawing", "2"], ["2 + 2 + 6 + 2 + 2 = 14 \" e\"^{−}", "~Hund's rule: 3pₓ and 3p_{y} each get one electron."], ["orb_si"]);
+O(5, "Sulfur (S):", ["Write the electron configuration.", "Draw every occupied orbital, label it and show its electrons.", "How many unpaired electrons?"], ["1s^{2} 2s^{2} 2p^{6} 3s^{2} 3p^{4}", "See drawing", "2"], ["2 + 2 + 6 + 2 + 4 = 16 \" e\"^{−}"], ["orb_s"]);
+O(5, "The d sublevel:", ["Sketch one d orbital.", "What is l for a d sublevel?", "How many d orbitals are in one sublevel?", "How many electrons can the 3d sublevel hold?"], ["See drawing (cloverleaf)", "l = 2", "5", "10"], ["5 \" orbitals\" × 2 \" e\"^{−} = 10 \" e\"^{−}"], ["orb_d"]);
+O(5, "The drawing shows every occupied orbital of a neutral atom in its ground state. Each dot is one electron.", ["Write its electron configuration.", "Which element is it?"], ["1s^{2} 2s^{2} 2p^{5}", "Fluorine"], ["2 + 2 + 2 + 2 + 1 = 9 \" e\"^{−} → \"F\""], [], "afigs/orbq_f.svg");
