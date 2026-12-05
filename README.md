@@ -8,7 +8,7 @@ Online test-prep tools for my high school CP Chemistry class. Students choose th
 
 | Tool | Covers | Topics | Questions | Link |
 |---|---|---|---|---|
-| Semester 1 Final | Units 1–6, grouped by unit | 44 | 266 | [Open](https://iamclau.github.io/cp-chemistry-study-tools/semester-1-final/) |
+| Semester 1 Final | Units 1–6, grouped by unit | 44 | 220 | [Open](https://iamclau.github.io/cp-chemistry-study-tools/semester-1-final/) |
 
 The Semester 1 Final tool is grouped by unit, one color per unit:
 
@@ -23,7 +23,7 @@ The Semester 1 Final tool is grouped by unit, one color per unit:
 
 ## Why I built it
 
-Students study best when they start with what they don't know. The tool sends them straight to the slides and questions for the topic they pick. Questions come from the unit study guides, the slides and the final exam material, reworded so they are not identical to the test.
+Students study best when they start with what they don't know. The tool sends them straight to the slides and questions for the topic they pick. Every question from the Semester 1 Final study guide is included, plus questions from the slides and the unit study guides; questions based on the final exam are reworded so they are not identical to the test.
 
 ## Features
 
