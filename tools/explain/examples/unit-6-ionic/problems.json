@@ -26,7 +26,7 @@
    "id": "al2s3",
    "kind": "custom",
    "title": "Aluminum and sulfur",
-   "q": "Write the formula for the compound of <b>aluminum</b> and <b>sulfur</b>.",
+   "q": "Write the formula: <b>aluminum</b> and <b>sulfur</b>.",
    "steps": [
     {
      "h": "1 · Find each ion’s charge",
@@ -54,14 +54,14 @@
       "al2s3_ans.png"
      ],
      "p": [
-      "Metal first, subscripts from the balance, no charges written: <b>Al₂S₃</b> (aluminum sulfide)."
+      "<b>Al₂S₃</b> (aluminum sulfide)"
      ]
     }
    ],
    "try": {
     "kind": "text",
     "type": "formula",
-    "q": "Write the formula for the compound of <b>calcium</b> and <b>phosphorus</b>.",
+    "q": "Write the formula: <b>calcium</b> and <b>phosphorus</b>.",
     "acc": [
      "Ca₃P₂"
     ],
@@ -80,7 +80,7 @@
       "cabr2_tags.png"
      ],
      "p": [
-      "Ca is a metal, Br is a nonmetal → <b>ionic</b>. Ionic names never use prefixes, so the 2 is not in the name."
+      "Ca is a metal, Br is a nonmetal → <b>ionic</b> → no prefixes."
      ]
     },
     {
@@ -89,8 +89,8 @@
       "cabr2_map.png"
      ],
      "p": [
-      "Cation: the metal keeps its name → <b>calcium</b>. Calcium is in Group 2, so it has one charge: <b>no Roman numeral</b>.",
-      "Anion: bromine → change the ending to <b>-ide</b> → <b>bromide</b>."
+      "Ca²⁺ → <b>calcium</b> (Group 2, <b>no Roman numeral</b>).",
+      "Br⁻ → <b>bromide</b>."
      ]
     },
     {
@@ -99,7 +99,7 @@
       "cabr2_ans.png"
      ],
      "p": [
-      "Cation first, anion second: <b>calcium bromide</b>."
+      "<b>calcium bromide</b>"
      ]
     }
    ],
@@ -125,8 +125,8 @@
       "fe2o3_ions.png"
      ],
      "p": [
-      "The Roman numeral <b>(III)</b> is iron’s <b>charge</b>: <span class=red>Fe³⁺</span>. It is not the number of iron atoms.",
-      "Oxide is O in Group 16: <span class=red>O²⁻</span>."
+      "<b>(III)</b> = iron’s <b>charge</b> → <span class=red>Fe³⁺</span>, not the number of iron atoms.",
+      "Oxide (Group 16): <span class=red>O²⁻</span>."
      ]
     },
     {
@@ -144,7 +144,7 @@
       "fe2o3_ans.png"
      ],
      "p": [
-      "<b>Fe₂O₃</b>. The Roman numeral is not written in the formula."
+      "<b>Fe₂O₃</b> (no Roman numeral in the formula)"
      ]
     }
    ],
@@ -170,8 +170,8 @@
       "cucl2_ions.png"
      ],
      "p": [
-      "Copper has more than one charge, so find it from chlorine, which has only one: Cl⁻.",
-      "Two Cl⁻ ions: <span class=math>2 × (−1) = −2</span>."
+      "Copper has more than one charge → find it from Cl⁻.",
+      "<span class=math>2 × (−1) = −2</span>"
      ]
     },
     {
@@ -180,7 +180,7 @@
       "cucl2_cu.png"
      ],
      "p": [
-      "The compound is neutral, so the one copper ion must be <span class=red>+2</span> → Cu²⁺."
+      "One copper ion is <span class=red>+2</span> → Cu²⁺."
      ]
     },
     {
@@ -189,7 +189,7 @@
       "cucl2_ans.png"
      ],
      "p": [
-      "Write the charge as a Roman numeral: <b>copper(II) chloride</b>."
+      "<b>copper(II) chloride</b>"
      ]
     }
    ],
@@ -224,7 +224,7 @@
       "sno2_cross.png"
      ],
      "p": [
-      "Crisscross gives Sn₂O₄. Both numbers divide by 2 → the lowest ratio is <b>1 : 2</b>."
+      "Crisscross → Sn₂O₄ → reduce to <b>1 : 2</b>."
      ]
     },
     {

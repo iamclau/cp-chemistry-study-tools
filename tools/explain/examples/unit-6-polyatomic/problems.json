@@ -34,7 +34,7 @@
       "ca3po42_ions.png"
      ],
      "p": [
-      "Calcium: <span class=red>Ca²⁺</span>. Phosphate is a polyatomic ion: <span class=red>PO₄³⁻</span>."
+      "<span class=red>Ca²⁺</span> and <span class=red>PO₄³⁻</span> (polyatomic ion)."
      ]
     },
     {
@@ -52,7 +52,7 @@
       "ca3po42_ans.png"
      ],
      "p": [
-      "Keep PO₄ together and put it in parentheses before the 2: <b>Ca₃(PO₄)₂</b>. Never write CaPO₄ or Ca₃P₂O₈."
+      "Parentheses around PO₄, then the 2: <b>Ca₃(PO₄)₂</b>. Not CaPO₄ or Ca₃P₂O₈."
      ]
     }
    ],
@@ -78,7 +78,7 @@
       "nh42so4_ions.png"
      ],
      "p": [
-      "Ammonium is the positive polyatomic ion <span class=red>NH₄⁺</span>. Sulfate is <span class=red>SO₄²⁻</span>."
+      "<span class=red>NH₄⁺</span> (ammonium) and <span class=red>SO₄²⁻</span> (sulfate)."
      ]
     },
     {
@@ -96,7 +96,7 @@
       "nh42so4_ans.png"
      ],
      "p": [
-      "Two ammonium ions need parentheses; one sulfate does not: <b>(NH₄)₂SO₄</b>."
+      "Two NH₄⁺ → parentheses; one sulfate → none: <b>(NH₄)₂SO₄</b>."
      ]
     }
    ],
@@ -122,7 +122,7 @@
       "mgoh2_oh.png"
      ],
      "p": [
-      "The parentheses hold <b>OH</b>: the hydroxide ion, OH⁻. The 2 means two hydroxide ions."
+      "(OH)₂ = two <b>hydroxide</b> ions, OH⁻."
      ]
     },
     {
@@ -131,7 +131,7 @@
       "mgoh2_map.png"
      ],
      "p": [
-      "Magnesium is Group 2 (one charge) → <b>no Roman numeral</b>. Hydroxide keeps its name."
+      "Mg²⁺ → magnesium (Group 2, <b>no Roman numeral</b>). OH⁻ → hydroxide."
      ]
     },
     {
@@ -140,7 +140,7 @@
       "mgoh2_ans.png"
      ],
      "p": [
-      "<b>magnesium hydroxide</b>. No prefixes in ionic names, so not “magnesium dihydroxide”."
+      "<b>magnesium hydroxide</b> (no prefixes: not “magnesium dihydroxide”)"
      ]
     }
    ],
@@ -166,7 +166,7 @@
       "feno33_ions.png"
      ],
      "p": [
-      "Nitrate is NO₃⁻. Three of them: <span class=math>3 × (−1) = −3</span>, so iron is <span class=red>Fe³⁺</span>."
+      "3 NO₃⁻: <span class=math>3 × (−1) = −3</span> → <span class=red>Fe³⁺</span>."
      ]
     },
     {
@@ -175,7 +175,7 @@
       "feno33_map.png"
      ],
      "p": [
-      "Iron has more than one charge → Roman numeral <b>(III)</b>. Nitrate keeps its name."
+      "Iron has more than one charge → <b>(III)</b>. NO₃⁻ → nitrate."
      ]
     },
     {
@@ -211,7 +211,7 @@
       "nano2_no2.png"
      ],
      "p": [
-      "Nitrate is NO₃⁻ (left). NO₂⁻ has <b>one less oxygen</b> and the same charge (right) → it is <b>nitrite</b>."
+      "NO₃⁻ = nitrate (left). <b>One less O</b>, same charge → NO₂⁻ = <b>nitrite</b> (right)."
      ]
     },
     {
