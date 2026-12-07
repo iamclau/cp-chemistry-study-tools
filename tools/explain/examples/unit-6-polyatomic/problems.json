@@ -1,0 +1,239 @@
+{
+ "slug": "explain-unit-6-polyatomic",
+ "meta": {
+  "title": "Explain this – Polyatomic Ions",
+  "course": "CP Chemistry · Unit 6",
+  "topic": "Unit 6: polyatomic ions",
+  "rules": "ionic compounds: metal (cation) first, nonmetal (anion) second; the charges must add to zero (crisscross the charge numbers, then reduce); anion names end in -ide; polyatomic ions keep their names and go in parentheses when there is more than one; a Roman numeral in parentheses gives the charge of a metal with more than one charge (Fe, Cu, Co, Au, Sn, Pb, Cr, Mn); Groups 1-2, Al, Zn, Ag and Cd get no Roman numeral; ionic names never use prefixes",
+  "quick": [
+   "How do I know the charge?",
+   "Why the crisscross?",
+   "When do I use a Roman numeral?"
+  ]
+ },
+ "slides": {
+  "deck": "",
+  "buttons": {}
+ },
+ "problems": [
+  {
+   "id": "ca3po42",
+   "kind": "custom",
+   "title": "Calcium phosphate",
+   "q": "Write the formula for <b>calcium phosphate</b>.",
+   "steps": [
+    {
+     "h": "1 · Write the ions",
+     "img": [
+      "ca3po42_ions.png"
+     ],
+     "p": [
+      "Calcium: <span class=red>Ca²⁺</span>. Phosphate is a polyatomic ion: <span class=red>PO₄³⁻</span>."
+     ]
+    },
+    {
+     "h": "2 · Balance the charges",
+     "img": [
+      "ca3po42_tok.png"
+     ],
+     "p": [
+      "<span class=math>3(+2) + 2(−3) = 0</span> ✓ → 3 calcium ions, 2 phosphate ions."
+     ]
+    },
+    {
+     "h": "3 · Parentheses for 2 phosphates",
+     "img": [
+      "ca3po42_ans.png"
+     ],
+     "p": [
+      "Keep PO₄ together and put it in parentheses before the 2: <b>Ca₃(PO₄)₂</b>. Never write CaPO₄ or Ca₃P₂O₈."
+     ]
+    }
+   ],
+   "try": {
+    "kind": "text",
+    "type": "formula",
+    "q": "Write the formula for <b>magnesium nitrate</b>.",
+    "acc": [
+     "Mg(NO₃)₂"
+    ],
+    "why": "Mg²⁺ needs two NO₃⁻ → <b>Mg(NO₃)₂</b>."
+   }
+  },
+  {
+   "id": "nh42so4",
+   "kind": "custom",
+   "title": "Ammonium sulfate",
+   "q": "Write the formula for <b>ammonium sulfate</b>.",
+   "steps": [
+    {
+     "h": "1 · Write the ions",
+     "img": [
+      "nh42so4_ions.png"
+     ],
+     "p": [
+      "Ammonium is the positive polyatomic ion <span class=red>NH₄⁺</span>. Sulfate is <span class=red>SO₄²⁻</span>."
+     ]
+    },
+    {
+     "h": "2 · Balance the charges",
+     "img": [
+      "nh42so4_tok.png"
+     ],
+     "p": [
+      "<span class=math>2(+1) + (−2) = 0</span> ✓ → 2 ammonium ions, 1 sulfate."
+     ]
+    },
+    {
+     "h": "3 · Write the formula",
+     "img": [
+      "nh42so4_ans.png"
+     ],
+     "p": [
+      "Two ammonium ions need parentheses; one sulfate does not: <b>(NH₄)₂SO₄</b>."
+     ]
+    }
+   ],
+   "try": {
+    "kind": "text",
+    "type": "formula",
+    "q": "Write the formula for <b>ammonium phosphate</b>.",
+    "acc": [
+     "(NH₄)₃PO₄"
+    ],
+    "why": "Three NH₄⁺ balance one PO₄³⁻ → <b>(NH₄)₃PO₄</b>."
+   }
+  },
+  {
+   "id": "mgoh2",
+   "kind": "custom",
+   "title": "Name Mg(OH)₂",
+   "q": "Name the compound <b>Mg(OH)₂</b>.",
+   "steps": [
+    {
+     "h": "1 · Spot the polyatomic ion",
+     "img": [
+      "mgoh2_oh.png"
+     ],
+     "p": [
+      "The parentheses hold <b>OH</b>: the hydroxide ion, OH⁻. The 2 means two hydroxide ions."
+     ]
+    },
+    {
+     "h": "2 · Name each ion",
+     "img": [
+      "mgoh2_map.png"
+     ],
+     "p": [
+      "Magnesium is Group 2 (one charge) → <b>no Roman numeral</b>. Hydroxide keeps its name."
+     ]
+    },
+    {
+     "h": "3 · Put it together",
+     "img": [
+      "mgoh2_ans.png"
+     ],
+     "p": [
+      "<b>magnesium hydroxide</b>. No prefixes in ionic names, so not “magnesium dihydroxide”."
+     ]
+    }
+   ],
+   "try": {
+    "kind": "text",
+    "type": "name",
+    "q": "Name the compound <b>K₂CO₃</b>.",
+    "acc": [
+     "potassium carbonate"
+    ],
+    "why": "K⁺ and the carbonate ion CO₃²⁻ → <b>potassium carbonate</b>."
+   }
+  },
+  {
+   "id": "feno33",
+   "kind": "custom",
+   "title": "Name Fe(NO₃)₃",
+   "q": "Name the compound <b>Fe(NO₃)₃</b>.",
+   "steps": [
+    {
+     "h": "1 · Use the anion to find iron’s charge",
+     "img": [
+      "feno33_ions.png"
+     ],
+     "p": [
+      "Nitrate is NO₃⁻. Three of them: <span class=math>3 × (−1) = −3</span>, so iron is <span class=red>Fe³⁺</span>."
+     ]
+    },
+    {
+     "h": "2 · Name each ion",
+     "img": [
+      "feno33_map.png"
+     ],
+     "p": [
+      "Iron has more than one charge → Roman numeral <b>(III)</b>. Nitrate keeps its name."
+     ]
+    },
+    {
+     "h": "3 · Put it together",
+     "img": [
+      "feno33_ans.png"
+     ],
+     "p": [
+      "<b>iron(III) nitrate</b>"
+     ]
+    }
+   ],
+   "try": {
+    "kind": "text",
+    "type": "name",
+    "q": "Name the compound <b>CuSO₄</b>.",
+    "acc": [
+     "copper(II) sulfate"
+    ],
+    "why": "Sulfate is SO₄²⁻, so the one copper is Cu²⁺ → <b>copper(II) sulfate</b>."
+   }
+  },
+  {
+   "id": "nano2",
+   "kind": "custom",
+   "title": "Name NaNO₂",
+   "q": "Name the compound <b>NaNO₂</b>.",
+   "steps": [
+    {
+     "h": "1 · Which ion is NO₂?",
+     "img": [
+      "nano2_no3.png",
+      "nano2_no2.png"
+     ],
+     "p": [
+      "Nitrate is NO₃⁻ (left). NO₂⁻ has <b>one less oxygen</b> and the same charge (right) → it is <b>nitrite</b>."
+     ]
+    },
+    {
+     "h": "2 · Name each ion",
+     "img": [],
+     "p": [
+      "Na⁺ → <b>sodium</b> (Group 1, no numeral). NO₂⁻ → <b>nitrite</b>."
+     ]
+    },
+    {
+     "h": "3 · Put it together",
+     "img": [
+      "nano2_ans.png"
+     ],
+     "p": [
+      "<b>sodium nitrite</b> (not sodium nitrate)."
+     ]
+    }
+   ],
+   "try": {
+    "kind": "text",
+    "type": "name",
+    "q": "Name the compound <b>CaSO₃</b>.",
+    "acc": [
+     "calcium sulfite"
+    ],
+    "why": "SO₃²⁻ has one less O than sulfate (SO₄²⁻) → sulfite: <b>calcium sulfite</b>."
+   }
+  }
+ ]
+}

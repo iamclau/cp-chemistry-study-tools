@@ -14,6 +14,7 @@ Live example: https://iamclau.github.io/cp-chemistry-study-tools/explain-unit-5-
 | `template.html` | The page: steps, try-one check, ChatGPT question box, and problem links. |
 | `build.py` | Turns `problems.json` into `<slug>/index.html` and `figs/` at the repo root. |
 | `buttons.py` | Makes the Google Slides requests that add the blue "Explain this" button to each practice slide. |
+| `examples/unit-6-*/` | Unit 6 naming pages (ionic, polyatomic, molecular). Custom problems with figures from the Unit 6 slide builder; their try-ones use `"kind": "text"` (type a name or formula). |
 | `examples/unit-5-imf/` | The Unit 5 IMF problem file and its hand-drawn figures (amino acids, methanol + water). |
 
 ## Making a new page
@@ -23,6 +24,8 @@ Live example: https://iamclau.github.io/cp-chemistry-study-tools/explain-unit-5-
    - `slug`: the folder name on the site.
    - `meta`: title, course and topic.
    - `slides`: the deck id, and a map from each practice slide id to its problem id.
+   - `meta` may also set `rules` (class rules sent to ChatGPT) and `quick` (the three quick-question buttons); the IMF rules are the default.
+   - A try-one can be `{"kind": "text", "type": "formula" | "name", "q", "acc": [answers], "why"}`: students type the answer; names ignore case and spaces, formulas keep case, and plain digits count as subscripts.
    - `problems`: use `"kind": "imf"` with a `formula` and a `try` formula for small molecules. Use `"kind": "custom"` with hand-written steps and figures for anything bigger.
 3. Run `python3 tools/explain/build.py tools/explain/examples/<name>/problems.json`.
 4. Check every problem in a browser: figures load, the Check button works, and the chemistry matches the answer slide.

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explain this – Polyatomic Ions</title>
+<style>
+:root{--blue:#1f4e9e;--red:#c00000;--ink:#111;--mute:#555;--line:#e3e3e3}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fafafa}
+main{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+.top{font-size:13px;color:var(--mute);margin-bottom:6px}
+h1{font-size:28px;margin:0 0 6px}.q{font-size:17px;margin:0 0 18px;color:#333}
+.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.step h2{font-size:16px;margin:0 0 10px;color:var(--blue);letter-spacing:.01em}
+.fig{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center;margin:4px 0 10px}
+.fig img{max-width:100%;height:auto;max-height:240px}
+.fig img.pw{height:auto;width:100%;max-width:620px}
+@media(max-width:600px){.fig img{max-height:180px}}
+.step p{margin:6px 0;font-size:17px;line-height:1.45}
+.math{font-weight:bold}.red{color:var(--red);font-weight:bold}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{border-radius:999px;padding:5px 12px;font-size:15px;font-weight:bold;border:2px solid}
+.yes{border-color:#1a7f37;color:#1a7f37;background:#eef8f0}.no{border-color:#bbb;color:#888;background:#f4f4f4;text-decoration:line-through}
+.try{border:2px solid var(--blue)}.try h2{color:var(--blue)}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.opts label{border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px;cursor:pointer;background:#fff}
+.opts label.on{border-color:var(--blue);background:#eef3fb}
+.opts label.ok{border-color:#1a7f37;background:#eef8f0}.opts label.bad{border-color:var(--red);background:#fdeeee}
+button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:16px;font-weight:bold;cursor:pointer}
+.res{display:none;margin-top:12px}.res.show{display:block}
+.verdict{font-size:18px;font-weight:bold;margin:6px 0}
+.ask{margin-top:22px;font-size:15px;color:#333;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.qs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.qq{background:#eef3fb;color:var(--blue);border:1px solid #c9d7ef;font-weight:normal;font-size:14px;padding:6px 10px}
+.row{display:flex;gap:8px}.row input{flex:1;font-size:16px;padding:9px 10px;border:1px solid #bbb;border-radius:8px}button:disabled{opacity:.45;cursor:default}
+nav{margin-top:26px;display:flex;gap:8px;flex-wrap:wrap}nav a{font-size:14px;color:var(--blue);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff}
+nav a.cur{background:var(--blue);color:#fff}
+</style></head><body><main id="app"></main>
+<script>
+const P={"ca3po42": {"n": 1, "title": "Calcium phosphate", "q": "Write the formula for <b>calcium phosphate</b>.", "steps": [{"h": "1 · Write the ions", "img": ["ca3po42_ions.png"], "p": ["Calcium: <span class=red>Ca²⁺</span>. Phosphate is a polyatomic ion: <span class=red>PO₄³⁻</span>."]}, {"h": "2 · Balance the charges", "img": ["ca3po42_tok.png"], "p": ["<span class=math>3(+2) + 2(−3) = 0</span> ✓ → 3 calcium ions, 2 phosphate ions."]}, {"h": "3 · Parentheses for 2 phosphates", "img": ["ca3po42_ans.png"], "p": ["Keep PO₄ together and put it in parentheses before the 2: <b>Ca₃(PO₄)₂</b>. Never write CaPO₄ or Ca₃P₂O₈."]}], "tr": {"kind": "text", "type": "formula", "q": "Write the formula for <b>magnesium nitrate</b>.", "acc": ["Mg(NO₃)₂"], "why": "Mg²⁺ needs two NO₃⁻ → <b>Mg(NO₃)₂</b>."}}, "nh42so4": {"n": 2, "title": "Ammonium sulfate", "q": "Write the formula for <b>ammonium sulfate</b>.", "steps": [{"h": "1 · Write the ions", "img": ["nh42so4_ions.png"], "p": ["Ammonium is the positive polyatomic ion <span class=red>NH₄⁺</span>. Sulfate is <span class=red>SO₄²⁻</span>."]}, {"h": "2 · Balance the charges", "img": ["nh42so4_tok.png"], "p": ["<span class=math>2(+1) + (−2) = 0</span> ✓ → 2 ammonium ions, 1 sulfate."]}, {"h": "3 · Write the formula", "img": ["nh42so4_ans.png"], "p": ["Two ammonium ions need parentheses; one sulfate does not: <b>(NH₄)₂SO₄</b>."]}], "tr": {"kind": "text", "type": "formula", "q": "Write the formula for <b>ammonium phosphate</b>.", "acc": ["(NH₄)₃PO₄"], "why": "Three NH₄⁺ balance one PO₄³⁻ → <b>(NH₄)₃PO₄</b>."}}, "mgoh2": {"n": 3, "title": "Name Mg(OH)₂", "q": "Name the compound <b>Mg(OH)₂</b>.", "steps": [{"h": "1 · Spot the polyatomic ion", "img": ["mgoh2_oh.png"], "p": ["The parentheses hold <b>OH</b>: the hydroxide ion, OH⁻. The 2 means two hydroxide ions."]}, {"h": "2 · Name each ion", "img": ["mgoh2_map.png"], "p": ["Magnesium is Group 2 (one charge) → <b>no Roman numeral</b>. Hydroxide keeps its name."]}, {"h": "3 · Put it together", "img": ["mgoh2_ans.png"], "p": ["<b>magnesium hydroxide</b>. No prefixes in ionic names, so not “magnesium dihydroxide”."]}], "tr": {"kind": "text", "type": "name", "q": "Name the compound <b>K₂CO₃</b>.", "acc": ["potassium carbonate"], "why": "K⁺ and the carbonate ion CO₃²⁻ → <b>potassium carbonate</b>."}}, "feno33": {"n": 4, "title": "Name Fe(NO₃)₃", "q": "Name the compound <b>Fe(NO₃)₃</b>.", "steps": [{"h": "1 · Use the anion to find iron’s charge", "img": ["feno33_ions.png"], "p": ["Nitrate is NO₃⁻. Three of them: <span class=math>3 × (−1) = −3</span>, so iron is <span class=red>Fe³⁺</span>."]}, {"h": "2 · Name each ion", "img": ["feno33_map.png"], "p": ["Iron has more than one charge → Roman numeral <b>(III)</b>. Nitrate keeps its name."]}, {"h": "3 · Put it together", "img": ["feno33_ans.png"], "p": ["<b>iron(III) nitrate</b>"]}], "tr": {"kind": "text", "type": "name", "q": "Name the compound <b>CuSO₄</b>.", "acc": ["copper(II) sulfate"], "why": "Sulfate is SO₄²⁻, so the one copper is Cu²⁺ → <b>copper(II) sulfate</b>."}}, "nano2": {"n": 5, "title": "Name NaNO₂", "q": "Name the compound <b>NaNO₂</b>.", "steps": [{"h": "1 · Which ion is NO₂?", "img": ["nano2_no3.png", "nano2_no2.png"], "p": ["Nitrate is NO₃⁻ (left). NO₂⁻ has <b>one less oxygen</b> and the same charge (right) → it is <b>nitrite</b>."]}, {"h": "2 · Name each ion", "img": [], "p": ["Na⁺ → <b>sodium</b> (Group 1, no numeral). NO₂⁻ → <b>nitrite</b>."]}, {"h": "3 · Put it together", "img": ["nano2_ans.png"], "p": ["<b>sodium nitrite</b> (not sodium nitrate)."]}], "tr": {"kind": "text", "type": "name", "q": "Name the compound <b>CaSO₃</b>.", "acc": ["calcium sulfite"], "why": "SO₃²⁻ has one less O than sulfate (SO₄²⁻) → sulfite: <b>calcium sulfite</b>."}}};
+const META={"title": "Explain this – Polyatomic Ions", "course": "CP Chemistry · Unit 6", "topic": "Unit 6: polyatomic ions", "rules": "ionic compounds: metal (cation) first, nonmetal (anion) second; the charges must add to zero (crisscross the charge numbers, then reduce); anion names end in -ide; polyatomic ions keep their names and go in parentheses when there is more than one; a Roman numeral in parentheses gives the charge of a metal with more than one charge (Fe, Cu, Co, Au, Sn, Pb, Cr, Mn); Groups 1-2, Al, Zn, Ag and Cd get no Roman numeral; ionic names never use prefixes", "quick": ["How do I know the charge?", "Why the crisscross?", "When do I use a Roman numeral?"]};
+const F=["London dispersion","Dipole–dipole","Hydrogen bond"];
+const ORDER=Object.keys(P);
+const RULES="ΔEN 0.0–0.3 nonpolar, 0.4–1.7 polar, 1.8+ ionic; C–H (0.4) counts as polar; a symmetric molecule with no lone pairs on the central atom is nonpolar; hydrogen bonding only when H is bonded to N, O or F; every molecule has London dispersion";
+const QUICK=META.quick||["Why is it polar?","Why this force and not the others?","How do I draw the Lewis structure?"];
+const SUB={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','⁺':'+','⁻':'-'};
+function norm(x,cs){x=x.replace(/[₀-₉⁺⁻]/g,c=>SUB[c]).replace(/[\s·.]/g,'').replace(/[–—]/g,'-');return cs?x:x.toLowerCase()}
+function img(f,w){return `<div class="fig${w?' wide':''}">${f.map(x=>`<img src="figs/${x}" alt=""${/pair|_q/.test(x)?' class="pw"':''}>`).join('')}</div>`}
+function chips(a){return `<div class="chips">${a.map((v,i)=>`<span class="chip ${v?'yes':'no'}">${F[i]}</span>`).join('')}</div>`}
+function ask(k,qq){const d=P[k];
+ const t=`I'm a ${META.course} student (${META.topic}). I just went through my teacher's worked answer for this problem: ${d.title}: ${d.q.replace(/<[^>]+>/g,'')} Teacher's answer: ${d.steps.map(x=>x.p.join(' ')).join(' ').replace(/<[^>]+>/g,'')} Answer my question below in plain text, under 80 words, no images or tables, using these class rules: ${META.rules||RULES}. My question: ${qq}`;
+ return 'https://chatgpt.com/?q='+encodeURIComponent(t)}
+function show(){
+ let k=location.hash.slice(1);if(!P[k])k=ORDER[0];const d=P[k];
+ let h=`<div class="top">${META.course} · Practice ${d.n} of ${ORDER.length}</div><h1>${d.n}. ${d.title}</h1><p class="q">${d.q}</p>`;
+ d.steps.forEach(s=>{h+=`<section class="step"><h2>${s.h}</h2>${s.img.length?img(s.img,s.wide):''}${s.p.map(x=>`<p>${x}</p>`).join('')}${s.forces?chips(s.forces):''}</section>`});
+ const t=d.tr;
+ if(t.kind==='text'){
+ h+=`<section class="step try"><h2>Try one</h2><p>${t.q}</p>${t.img?img([t.img],1):''}<p style="font-size:14px;color:#555">${t.type==='formula'?'Type the formula. Plain numbers are fine for subscripts (Al2S3).':'Type the name.'}</p>
+ <div class="row"><input id="tin" placeholder="${t.type==='formula'?'Formula…':'Name…'}" maxlength="80"><button id="chk">Check</button></div><div class="res" id="res"></div></section>`;
+ } else {
+ h+=`<section class="step try"><h2>Try one</h2><p>${t.q}</p>${t.img?img([t.img],1):''}<p style="font-size:14px;color:#555">${t.one?'Pick one.':'Pick every force that acts.'}</p>
+ <div class="opts" id="opts">${F.map((f,i)=>`<label data-i="${i}"><input type="${t.one?'radio':'checkbox'}" name="f" hidden> ${f}</label>`).join('')}</div>
+ <button id="chk">Check</button><div class="res" id="res"></div></section>`;}
+ h+=`<section class="ask"><b>Still stuck? Ask ChatGPT.</b> Type your question, then press Ask.
+ <div class="qs">${QUICK.map(x=>`<button class="qq" type="button">${x}</button>`).join('')}</div>
+ <div class="row"><input id="qin" placeholder="Your question…" maxlength="300"><button id="qgo" type="button" disabled>Ask</button></div></section>`;
+ h+=`<nav>${ORDER.map(x=>`<a href="#${x}" class="${x==k?'cur':''}">${P[x].n}. ${P[x].title}</a>`).join('')}</nav>`;
+ document.getElementById('app').innerHTML=h;window.scrollTo(0,0);
+ if(t.kind==='text'){
+  const tin=document.getElementById('tin');tin.onkeydown=e=>{if(e.key==='Enter')document.getElementById('chk').click()};
+  document.getElementById('chk').onclick=()=>{const v=tin.value.trim();if(!v)return;
+   const cs=t.type==='formula';const right=t.acc.some(a=>norm(a,cs)===norm(v,cs));
+   const r=document.getElementById('res');
+   r.innerHTML=`<div class="verdict" style="color:${right?'#1a7f37':'#c00000'}">${right?'Correct.':'Not quite. Answer: '+t.acc[0]+'.'}</div>${t.aimg&&t.aimg.length?img(t.aimg,1):''}<p>${t.why}</p>`;
+   r.classList.add('show')};
+ } else {
+ const L=[...document.querySelectorAll('#opts label')];
+ L.forEach(l=>l.onclick=e=>{e.preventDefault();if(t.one)L.forEach(x=>x.classList.remove('on'));l.classList.toggle('on');document.getElementById('res').classList.remove('show');L.forEach(x=>x.classList.remove('ok','bad'))});
+ document.getElementById('chk').onclick=()=>{
+  const pick=L.map(l=>l.classList.contains('on')?1:0);if(!pick.some(x=>x))return;
+  const right=pick.every((v,i)=>v==t.ans[i]);
+  L.forEach((l,i)=>{if(pick[i]||t.ans[i])l.classList.add(t.ans[i]?'ok':'bad')});
+  const r=document.getElementById('res');
+  r.innerHTML=`<div class="verdict" style="color:${right?'#1a7f37':'#c00000'}">${right?'Correct.':'Not quite. Answer: '+F.filter((f,i)=>t.ans[i]).join(' + ')+'.'}</div>${img(t.aimg,1)}<p>${t.why}</p>`;
+  r.classList.add('show')};
+ }
+ wire(k);
+}
+function wire(k){const i=document.getElementById('qin'),g=document.getElementById('qgo');
+ i.oninput=()=>g.disabled=!i.value.trim();
+ document.querySelectorAll('.qq').forEach(b=>b.onclick=()=>{i.value=b.textContent;g.disabled=false;i.focus()});
+ g.onclick=()=>{const q=i.value.trim();if(q)window.open(ask(k,q),'_blank','noopener')};
+ i.onkeydown=e=>{if(e.key==='Enter')g.click()}}
+window.onhashchange=show;show();
+</script></body></html>

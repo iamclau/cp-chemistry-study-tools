@@ -37,24 +37,40 @@ const P={"hcl": {"n": 1, "title": "HCl and HCl", "q": "Draw the Lewis structure 
 const META={"title": "Explain this – Intermolecular Forces", "course": "CP Chemistry · Unit 5", "topic": "Unit 5: intermolecular forces"};
 const F=["London dispersion","Dipole–dipole","Hydrogen bond"];
 const ORDER=Object.keys(P);
+const RULES="ΔEN 0.0–0.3 nonpolar, 0.4–1.7 polar, 1.8+ ionic; C–H (0.4) counts as polar; a symmetric molecule with no lone pairs on the central atom is nonpolar; hydrogen bonding only when H is bonded to N, O or F; every molecule has London dispersion";
+const QUICK=META.quick||["Why is it polar?","Why this force and not the others?","How do I draw the Lewis structure?"];
+const SUB={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','⁺':'+','⁻':'-'};
+function norm(x,cs){x=x.replace(/[₀-₉⁺⁻]/g,c=>SUB[c]).replace(/[\s·.]/g,'').replace(/[–—]/g,'-');return cs?x:x.toLowerCase()}
 function img(f,w){return `<div class="fig${w?' wide':''}">${f.map(x=>`<img src="figs/${x}" alt=""${/pair|_q/.test(x)?' class="pw"':''}>`).join('')}</div>`}
 function chips(a){return `<div class="chips">${a.map((v,i)=>`<span class="chip ${v?'yes':'no'}">${F[i]}</span>`).join('')}</div>`}
 function ask(k,qq){const d=P[k];
- const t=`I'm a ${META.course} student (${META.topic}). I just went through my teacher's worked answer for this problem: ${d.title}: ${d.q.replace(/<[^>]+>/g,'')} Teacher's answer: ${d.steps.map(x=>x.p.join(' ')).join(' ').replace(/<[^>]+>/g,'')} Answer my question below in plain text, under 80 words, no images or tables, using these class rules: ΔEN 0.0–0.3 nonpolar, 0.4–1.7 polar, 1.8+ ionic; C–H (0.4) counts as polar; a symmetric molecule with no lone pairs on the central atom is nonpolar; hydrogen bonding only when H is bonded to N, O or F; every molecule has London dispersion. My question: ${qq}`;
+ const t=`I'm a ${META.course} student (${META.topic}). I just went through my teacher's worked answer for this problem: ${d.title}: ${d.q.replace(/<[^>]+>/g,'')} Teacher's answer: ${d.steps.map(x=>x.p.join(' ')).join(' ').replace(/<[^>]+>/g,'')} Answer my question below in plain text, under 80 words, no images or tables, using these class rules: ${META.rules||RULES}. My question: ${qq}`;
  return 'https://chatgpt.com/?q='+encodeURIComponent(t)}
 function show(){
  let k=location.hash.slice(1);if(!P[k])k=ORDER[0];const d=P[k];
  let h=`<div class="top">${META.course} · Practice ${d.n} of ${ORDER.length}</div><h1>${d.n}. ${d.title}</h1><p class="q">${d.q}</p>`;
  d.steps.forEach(s=>{h+=`<section class="step"><h2>${s.h}</h2>${s.img.length?img(s.img,s.wide):''}${s.p.map(x=>`<p>${x}</p>`).join('')}${s.forces?chips(s.forces):''}</section>`});
  const t=d.tr;
+ if(t.kind==='text'){
+ h+=`<section class="step try"><h2>Try one</h2><p>${t.q}</p>${t.img?img([t.img],1):''}<p style="font-size:14px;color:#555">${t.type==='formula'?'Type the formula. Plain numbers are fine for subscripts (Al2S3).':'Type the name.'}</p>
+ <div class="row"><input id="tin" placeholder="${t.type==='formula'?'Formula…':'Name…'}" maxlength="80"><button id="chk">Check</button></div><div class="res" id="res"></div></section>`;
+ } else {
  h+=`<section class="step try"><h2>Try one</h2><p>${t.q}</p>${t.img?img([t.img],1):''}<p style="font-size:14px;color:#555">${t.one?'Pick one.':'Pick every force that acts.'}</p>
  <div class="opts" id="opts">${F.map((f,i)=>`<label data-i="${i}"><input type="${t.one?'radio':'checkbox'}" name="f" hidden> ${f}</label>`).join('')}</div>
- <button id="chk">Check</button><div class="res" id="res"></div></section>`;
+ <button id="chk">Check</button><div class="res" id="res"></div></section>`;}
  h+=`<section class="ask"><b>Still stuck? Ask ChatGPT.</b> Type your question, then press Ask.
- <div class="qs">${["Why is it polar?","Why this force and not the others?","How do I draw the Lewis structure?"].map(x=>`<button class="qq" type="button">${x}</button>`).join('')}</div>
+ <div class="qs">${QUICK.map(x=>`<button class="qq" type="button">${x}</button>`).join('')}</div>
  <div class="row"><input id="qin" placeholder="Your question…" maxlength="300"><button id="qgo" type="button" disabled>Ask</button></div></section>`;
  h+=`<nav>${ORDER.map(x=>`<a href="#${x}" class="${x==k?'cur':''}">${P[x].n}. ${P[x].title}</a>`).join('')}</nav>`;
  document.getElementById('app').innerHTML=h;window.scrollTo(0,0);
+ if(t.kind==='text'){
+  const tin=document.getElementById('tin');tin.onkeydown=e=>{if(e.key==='Enter')document.getElementById('chk').click()};
+  document.getElementById('chk').onclick=()=>{const v=tin.value.trim();if(!v)return;
+   const cs=t.type==='formula';const right=t.acc.some(a=>norm(a,cs)===norm(v,cs));
+   const r=document.getElementById('res');
+   r.innerHTML=`<div class="verdict" style="color:${right?'#1a7f37':'#c00000'}">${right?'Correct.':'Not quite. Answer: '+t.acc[0]+'.'}</div>${t.aimg&&t.aimg.length?img(t.aimg,1):''}<p>${t.why}</p>`;
+   r.classList.add('show')};
+ } else {
  const L=[...document.querySelectorAll('#opts label')];
  L.forEach(l=>l.onclick=e=>{e.preventDefault();if(t.one)L.forEach(x=>x.classList.remove('on'));l.classList.toggle('on');document.getElementById('res').classList.remove('show');L.forEach(x=>x.classList.remove('ok','bad'))});
  document.getElementById('chk').onclick=()=>{
@@ -64,6 +80,7 @@ function show(){
   const r=document.getElementById('res');
   r.innerHTML=`<div class="verdict" style="color:${right?'#1a7f37':'#c00000'}">${right?'Correct.':'Not quite. Answer: '+F.filter((f,i)=>t.ans[i]).join(' + ')+'.'}</div>${img(t.aimg,1)}<p>${t.why}</p>`;
   r.classList.add('show')};
+ }
  wire(k);
 }
 function wire(k){const i=document.getElementById('qin'),g=document.getElementById('qgo');

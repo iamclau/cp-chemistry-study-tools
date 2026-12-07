@@ -11,6 +11,9 @@ Online test-prep tools for my high school CP Chemistry class. Students choose th
 | Semester 1 Final | Units 1–6, grouped by unit | 44 | 220 | [Open](https://iamclau.github.io/cp-chemistry-study-tools/semester-1-final/) |
 | Final Review Game | Quiz-show board for class review (teams on whiteboards) | 6 categories | 265 clues | [Open](https://iamclau.github.io/cp-chemistry-study-tools/final-review-game/) |
 | Explain This: Unit 5 IMF practice | Worked answers with Lewis, 3-D and force drawings + a try-one check, linked from the Unit 5 Slides 3 practice slides | 4 problems | 4 try-ones | [Open](https://iamclau.github.io/cp-chemistry-study-tools/explain-unit-5-imf/) |
+| Explain This: Unit 6 ionic naming | Worked answers (ion charges, charge balance, crisscross, Roman numerals) + a typed try-one, linked from Unit 6 Slides 1 | 5 problems | 5 try-ones | [Open](https://iamclau.github.io/cp-chemistry-study-tools/explain-unit-6-ionic/) |
+| Explain This: Unit 6 polyatomic ions | Parentheses, ammonium, -ate/-ite, Roman numerals with polyatomic ions; linked from Unit 6 Slides 2 | 5 problems | 5 try-ones | [Open](https://iamclau.github.io/cp-chemistry-study-tools/explain-unit-6-polyatomic/) |
+| Explain This: Unit 6 molecular compounds | Prefixes, molecular formulas, ionic vs molecular, fixing common mistakes; linked from Unit 6 Slides 3 | 5 problems | 5 try-ones | [Open](https://iamclau.github.io/cp-chemistry-study-tools/explain-unit-6-molecular/) |
 
 The Semester 1 Final tool is grouped by unit, one color per unit:
 

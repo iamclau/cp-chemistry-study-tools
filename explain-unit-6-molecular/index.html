@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explain this – Molecular Compounds</title>
+<style>
+:root{--blue:#1f4e9e;--red:#c00000;--ink:#111;--mute:#555;--line:#e3e3e3}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fafafa}
+main{max-width:880px;margin:0 auto;padding:20px 16px 60px}
+.top{font-size:13px;color:var(--mute);margin-bottom:6px}
+h1{font-size:28px;margin:0 0 6px}.q{font-size:17px;margin:0 0 18px;color:#333}
+.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.step h2{font-size:16px;margin:0 0 10px;color:var(--blue);letter-spacing:.01em}
+.fig{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center;margin:4px 0 10px}
+.fig img{max-width:100%;height:auto;max-height:240px}
+.fig img.pw{height:auto;width:100%;max-width:620px}
+@media(max-width:600px){.fig img{max-height:180px}}
+.step p{margin:6px 0;font-size:17px;line-height:1.45}
+.math{font-weight:bold}.red{color:var(--red);font-weight:bold}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{border-radius:999px;padding:5px 12px;font-size:15px;font-weight:bold;border:2px solid}
+.yes{border-color:#1a7f37;color:#1a7f37;background:#eef8f0}.no{border-color:#bbb;color:#888;background:#f4f4f4;text-decoration:line-through}
+.try{border:2px solid var(--blue)}.try h2{color:var(--blue)}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.opts label{border:2px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px;cursor:pointer;background:#fff}
+.opts label.on{border-color:var(--blue);background:#eef3fb}
+.opts label.ok{border-color:#1a7f37;background:#eef8f0}.opts label.bad{border-color:var(--red);background:#fdeeee}
+button{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:16px;font-weight:bold;cursor:pointer}
+.res{display:none;margin-top:12px}.res.show{display:block}
+.verdict{font-size:18px;font-weight:bold;margin:6px 0}
+.ask{margin-top:22px;font-size:15px;color:#333;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.qs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.qq{background:#eef3fb;color:var(--blue);border:1px solid #c9d7ef;font-weight:normal;font-size:14px;padding:6px 10px}
+.row{display:flex;gap:8px}.row input{flex:1;font-size:16px;padding:9px 10px;border:1px solid #bbb;border-radius:8px}button:disabled{opacity:.45;cursor:default}
+nav{margin-top:26px;display:flex;gap:8px;flex-wrap:wrap}nav a{font-size:14px;color:var(--blue);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff}
+nav a.cur{background:var(--blue);color:#fff}
+</style></head><body><main id="app"></main>
+<script>
+const P={"n2o5": {"n": 1, "title": "Name N₂O₅", "q": "Name the compound <b>N₂O₅</b>.", "steps": [{"h": "1 · What kind of compound?", "img": ["n2o5_tags.png"], "p": ["Nitrogen and oxygen are both nonmetals → <b>molecular</b>. Use prefixes, not charges."]}, {"h": "2 · Count the atoms", "img": ["n2o5_pre.png"], "p": ["2 nitrogen → <b>di</b>nitrogen. 5 oxygen → <b>penta</b>- + oxide."]}, {"h": "3 · Name it", "img": ["n2o5_ans.png"], "p": ["Drop the “a” before oxide: <b>dinitrogen pentoxide</b>."]}], "tr": {"kind": "text", "type": "name", "q": "Name the compound <b>PCl₃</b>.", "acc": ["phosphorus trichloride"], "why": "Both nonmetals. 1 P (no mono- on the first), 3 Cl → <b>phosphorus trichloride</b>."}}, "sf6": {"n": 2, "title": "Sulfur hexafluoride", "q": "Write the formula for <b>sulfur hexafluoride</b>.", "steps": [{"h": "1 · Read the prefixes", "img": ["sf6_pre.png"], "p": ["“sulfur” has no prefix → 1 S. “hexa” = 6 → 6 F."]}, {"h": "2 · Prefixes become subscripts", "img": ["sf6_3d.png"], "p": ["One sulfur bonded to six fluorines. Both are nonmetals, so there are no charges to balance."]}, {"h": "3 · Write the formula", "img": ["sf6_ans.png"], "p": ["<b>SF₆</b>"]}], "tr": {"kind": "text", "type": "formula", "q": "Write the formula for <b>dinitrogen tetroxide</b>.", "acc": ["N₂O₄"], "why": "di = 2 N, tetra = 4 O → <b>N₂O₄</b>. Molecular formulas are not reduced (not NO₂)."}}, "so2": {"n": 3, "title": "SO₂: ionic or molecular?", "q": "Is <b>SO₂</b> ionic or molecular? Name it.", "steps": [{"h": "1 · Look at the first element", "img": ["so2_tags.png"], "p": ["Sulfur is a nonmetal, and so is oxygen → <b>molecular</b>."]}, {"h": "2 · Count with prefixes", "img": ["so2_pre.png"], "p": ["1 S → no prefix on the first element. 2 O → <b>di</b>-."]}, {"h": "3 · Name it", "img": ["so2_ans.png"], "p": ["<b>sulfur dioxide</b>"]}], "tr": {"kind": "text", "type": "name", "q": "Is <b>MgO</b> ionic or molecular? Type its name.", "acc": ["magnesium oxide"], "why": "Mg is a metal → ionic → no prefixes: <b>magnesium oxide</b>."}}, "cuno32": {"n": 4, "title": "Copper(II) nitrate", "q": "Is <b>copper(II) nitrate</b> ionic or molecular? Write its formula.", "steps": [{"h": "1 · Ionic or molecular?", "img": ["cuno32_tags.png"], "p": ["A Roman numeral means a metal ion → <b>ionic</b>. Use charges, not prefixes."]}, {"h": "2 · Balance the charges", "img": ["cuno32_tok.png"], "p": ["Copper(II) = Cu²⁺; nitrate = NO₃⁻. <span class=math>(+2) + 2(−1) = 0</span> ✓"]}, {"h": "3 · Write the formula", "img": ["cuno32_ans.png"], "p": ["Two nitrates → parentheses: <b>Cu(NO₃)₂</b>."]}], "tr": {"kind": "text", "type": "formula", "q": "Ionic or molecular? Write the formula for <b>carbon tetrabromide</b>.", "acc": ["CBr₄"], "why": "C and Br are nonmetals → molecular → tetra = 4: <b>CBr₄</b>."}}, "na2o": {"n": 5, "title": "Fix the mistake", "q": "A student named <b>Na₂O</b> “disodium monoxide.” What is the correct name?", "steps": [{"h": "1 · Find the mistake", "img": ["na2o_tags.png"], "p": ["Na is a metal → Na₂O is <b>ionic</b>. Prefixes (di-, mono-) are only for molecular compounds."]}, {"h": "2 · Name each ion", "img": ["na2o_map.png"], "p": ["Na⁺ → sodium (Group 1, no numeral). O²⁻ → oxide."]}, {"h": "3 · Correct name", "img": ["na2o_ans.png"], "p": ["<b>sodium oxide</b>"]}], "tr": {"kind": "text", "type": "name", "q": "A student named <b>CO₂</b> “carbon(IV) oxide.” Type the correct name.", "acc": ["carbon dioxide"], "why": "C and O are nonmetals → molecular → prefixes, never Roman numerals: <b>carbon dioxide</b>."}}};
+const META={"title": "Explain this – Molecular Compounds", "course": "CP Chemistry · Unit 6", "topic": "Unit 6: molecular compounds and compound type", "rules": "molecular compounds are nonmetals only; prefixes mono-1, di-2, tri-3, tetra-4, penta-5, hexa-6, hepta-7, octa-8, nona-9, deca-10 give the number of atoms; never use mono- on the first element; the second element ends in -ide; drop the a/o before oxide (monoxide, pentoxide); prefixes become the subscripts and molecular formulas are not reduced; a compound with a metal or ammonium is ionic: use charges and Roman numerals instead of prefixes", "quick": ["How do I know it's molecular?", "Why no mono- on the first element?", "Why don't I reduce the formula?"]};
+const F=["London dispersion","Dipole–dipole","Hydrogen bond"];
+const ORDER=Object.keys(P);
+const RULES="ΔEN 0.0–0.3 nonpolar, 0.4–1.7 polar, 1.8+ ionic; C–H (0.4) counts as polar; a symmetric molecule with no lone pairs on the central atom is nonpolar; hydrogen bonding only when H is bonded to N, O or F; every molecule has London dispersion";
+const QUICK=META.quick||["Why is it polar?","Why this force and not the others?","How do I draw the Lewis structure?"];
+const SUB={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','⁺':'+','⁻':'-'};
+function norm(x,cs){x=x.replace(/[₀-₉⁺⁻]/g,c=>SUB[c]).replace(/[\s·.]/g,'').replace(/[–—]/g,'-');return cs?x:x.toLowerCase()}
+function img(f,w){return `<div class="fig${w?' wide':''}">${f.map(x=>`<img src="figs/${x}" alt=""${/pair|_q/.test(x)?' class="pw"':''}>`).join('')}</div>`}
+function chips(a){return `<div class="chips">${a.map((v,i)=>`<span class="chip ${v?'yes':'no'}">${F[i]}</span>`).join('')}</div>`}
+function ask(k,qq){const d=P[k];
+ const t=`I'm a ${META.course} student (${META.topic}). I just went through my teacher's worked answer for this problem: ${d.title}: ${d.q.replace(/<[^>]+>/g,'')} Teacher's answer: ${d.steps.map(x=>x.p.join(' ')).join(' ').replace(/<[^>]+>/g,'')} Answer my question below in plain text, under 80 words, no images or tables, using these class rules: ${META.rules||RULES}. My question: ${qq}`;
+ return 'https://chatgpt.com/?q='+encodeURIComponent(t)}
+function show(){
+ let k=location.hash.slice(1);if(!P[k])k=ORDER[0];const d=P[k];
+ let h=`<div class="top">${META.course} · Practice ${d.n} of ${ORDER.length}</div><h1>${d.n}. ${d.title}</h1><p class="q">${d.q}</p>`;
+ d.steps.forEach(s=>{h+=`<section class="step"><h2>${s.h}</h2>${s.img.length?img(s.img,s.wide):''}${s.p.map(x=>`<p>${x}</p>`).join('')}${s.forces?chips(s.forces):''}</section>`});
+ const t=d.tr;
+ if(t.kind==='text'){
+ h+=`<section class="step try"><h2>Try one</h2><p>${t.q}</p>${t.img?img([t.img],1):''}<p style="font-size:14px;color:#555">${t.type==='formula'?'Type the formula. Plain numbers are fine for subscripts (Al2S3).':'Type the name.'}</p>
+ <div class="row"><input id="tin" placeholder="${t.type==='formula'?'Formula…':'Name…'}" maxlength="80"><button id="chk">Check</button></div><div class="res" id="res"></div></section>`;
+ } else {
+ h+=`<section class="step try"><h2>Try one</h2><p>${t.q}</p>${t.img?img([t.img],1):''}<p style="font-size:14px;color:#555">${t.one?'Pick one.':'Pick every force that acts.'}</p>
+ <div class="opts" id="opts">${F.map((f,i)=>`<label data-i="${i}"><input type="${t.one?'radio':'checkbox'}" name="f" hidden> ${f}</label>`).join('')}</div>
+ <button id="chk">Check</button><div class="res" id="res"></div></section>`;}
+ h+=`<section class="ask"><b>Still stuck? Ask ChatGPT.</b> Type your question, then press Ask.
+ <div class="qs">${QUICK.map(x=>`<button class="qq" type="button">${x}</button>`).join('')}</div>
+ <div class="row"><input id="qin" placeholder="Your question…" maxlength="300"><button id="qgo" type="button" disabled>Ask</button></div></section>`;
+ h+=`<nav>${ORDER.map(x=>`<a href="#${x}" class="${x==k?'cur':''}">${P[x].n}. ${P[x].title}</a>`).join('')}</nav>`;
+ document.getElementById('app').innerHTML=h;window.scrollTo(0,0);
+ if(t.kind==='text'){
+  const tin=document.getElementById('tin');tin.onkeydown=e=>{if(e.key==='Enter')document.getElementById('chk').click()};
+  document.getElementById('chk').onclick=()=>{const v=tin.value.trim();if(!v)return;
+   const cs=t.type==='formula';const right=t.acc.some(a=>norm(a,cs)===norm(v,cs));
+   const r=document.getElementById('res');
+   r.innerHTML=`<div class="verdict" style="color:${right?'#1a7f37':'#c00000'}">${right?'Correct.':'Not quite. Answer: '+t.acc[0]+'.'}</div>${t.aimg&&t.aimg.length?img(t.aimg,1):''}<p>${t.why}</p>`;
+   r.classList.add('show')};
+ } else {
+ const L=[...document.querySelectorAll('#opts label')];
+ L.forEach(l=>l.onclick=e=>{e.preventDefault();if(t.one)L.forEach(x=>x.classList.remove('on'));l.classList.toggle('on');document.getElementById('res').classList.remove('show');L.forEach(x=>x.classList.remove('ok','bad'))});
+ document.getElementById('chk').onclick=()=>{
+  const pick=L.map(l=>l.classList.contains('on')?1:0);if(!pick.some(x=>x))return;
+  const right=pick.every((v,i)=>v==t.ans[i]);
+  L.forEach((l,i)=>{if(pick[i]||t.ans[i])l.classList.add(t.ans[i]?'ok':'bad')});
+  const r=document.getElementById('res');
+  r.innerHTML=`<div class="verdict" style="color:${right?'#1a7f37':'#c00000'}">${right?'Correct.':'Not quite. Answer: '+F.filter((f,i)=>t.ans[i]).join(' + ')+'.'}</div>${img(t.aimg,1)}<p>${t.why}</p>`;
+  r.classList.add('show')};
+ }
+ wire(k);
+}
+function wire(k){const i=document.getElementById('qin'),g=document.getElementById('qgo');
+ i.oninput=()=>g.disabled=!i.value.trim();
+ document.querySelectorAll('.qq').forEach(b=>b.onclick=()=>{i.value=b.textContent;g.disabled=false;i.focus()});
+ g.onclick=()=>{const q=i.value.trim();if(q)window.open(ask(k,q),'_blank','noopener')};
+ i.onkeydown=e=>{if(e.key==='Enter')g.click()}}
+window.onhashchange=show;show();
+</script></body></html>
